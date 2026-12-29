@@ -1,0 +1,23 @@
+{
+  "reduce": {
+    "ret_1d_max": -0.03,
+    "ret_5d_max": -0.05,
+    "drawdown_60d_max": -0.10,
+    "limit_down_count_min": 200,
+    "limit_down_ratio_min": 0.05,
+    "vol_20d_ann_min": 0.35
+  },
+  "clear": {
+    "ret_1d_max": -0.05,
+    "ret_5d_max": -0.08,
+    "drawdown_60d_max": -0.15,
+    "limit_down_count_min": 500,
+    "limit_down_ratio_min": 0.10,
+    "vol_20d_ann_min": 0.50
+  },
+  "ma_window": 20,
+  "warmup_days": 60,
+  "recovery_days": 5,
+  "reduce_fraction": 0.5,
+  "index_code": "sh000001"
+}

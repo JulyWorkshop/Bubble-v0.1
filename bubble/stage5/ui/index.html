@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubble v0.1 测试版</title>
+<style>
+:root{--bg:#0a0f17;--panel:#111925;--panel2:#0d1520;--line:#1e2b3b;--txt:#e6ecf5;--muted:#8795a8;--dim:#5d6b7d;--red:#f05252;--green:#1fc77a;--gold:#ffbd5c;--blue:#6a8cff;--cyan:#40c7d4;--purple:#a78bfa;--sidebar:#0c131d}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.55 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;overflow:hidden}
+.app{display:grid;grid-template-columns:214px 1fr;height:100vh}.side{background:var(--sidebar);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:2px 8px 18px}.brand .logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#5064ff,#7d5cff);display:grid;place-items:center;font-weight:800;font-size:17px}.brand b{font-size:16px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.nav-title{color:var(--dim);font-size:10px;letter-spacing:1.4px;padding:12px 10px 6px}.nav-item{padding:9px 12px;border-radius:8px;color:#b7c2d2;cursor:pointer;display:flex;align-items:center;gap:9px;white-space:nowrap}.nav-item:hover{background:#121d2d;color:#fff}.nav-item.on{background:linear-gradient(90deg,rgba(83,103,255,.35),rgba(83,103,255,.12));color:#c7d3ff;box-shadow:inset 2px 0 0 #6a8cff}
+.side-foot{margin-top:auto;padding:14px 8px 2px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.8}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:6px}.main{height:100vh;display:flex;flex-direction:column;min-width:0}
+.topbar{height:62px;flex:none;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;gap:10px;background:#0b111b}.crumb{color:var(--muted);font-size:12px;margin-right:auto}.chip{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:7px;padding:6px 11px;font-size:11px;color:#aab6c8;background:#0e1622;white-space:nowrap}.chip .led{width:7px;height:7px;border-radius:50%;background:var(--green)}.chip.bull{color:#ffd0d0;border-color:rgba(240,82,82,.35)}.chip.bull .led{background:var(--red)}.chip.bear{color:#b8d8df;border-color:rgba(64,199,212,.25)}.chip.bear .led{background:var(--cyan)}.chip.oscillation{color:#ffe1aa;border-color:rgba(255,189,92,.3)}.chip.oscillation .led{background:var(--gold)}
+.content{flex:1;overflow:auto;padding:22px 26px 36px}.page{display:none}.page.on{display:block}.page-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:16px}.page-head h1{font-size:22px;margin:0;font-weight:650;letter-spacing:.2px}.page-head .sub{color:var(--muted);font-size:12px;padding-bottom:2px}.page-head .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.mode{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 8px}.btn{border:1px solid var(--line);background:#121c2a;color:#cad4e2;border-radius:7px;padding:7px 13px;font-size:12px;cursor:pointer}.btn:hover{border-color:#365071;color:#fff}.btn.primary{background:#3f54d9;border-color:#4f65ee;color:#fff}.btn.primary:hover{background:#4c62f0}.btn.small{padding:4px 9px;font-size:11px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:linear-gradient(180deg,#121b28,#0f1723);border:1px solid var(--line);border-radius:11px}.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.stat{padding:14px 16px}.stat .lab{color:var(--muted);font-size:11px}.stat .val{font-size:24px;font-weight:650;margin:5px 0 2px;font-variant-numeric:tabular-nums}.stat .val small{font-size:11px;color:var(--muted);font-weight:400;margin-left:5px}.stat .foot{font-size:10px;color:var(--dim)}
+.scenario{padding:14px 16px;margin-bottom:14px}.scenario .row{display:flex;align-items:center;gap:10px}.scenario .steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.step{font-size:11px;border:1px solid var(--line);border-radius:5px;padding:4px 8px;color:var(--muted)}.step.on{border-color:rgba(106,140,255,.45);color:#b9c7ff;background:rgba(106,140,255,.07)}.mono{font-variant-numeric:tabular-nums;font-family:Consolas,"SFMono-Regular",monospace}.muted{color:var(--muted)}.tiny{font-size:10px;color:var(--dim)}.red{color:#ff8383}.green{color:#70e2b3}.gold{color:#ffca7d}
+.two{display:grid;grid-template-columns:1.35fr .8fr;gap:14px;margin-bottom:14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card-pad{padding:14px 16px}.card h3{margin:0 0 9px;font-size:13px;font-weight:600}.card h3 .tiny{font-weight:400;margin-left:8px}
+.tag{display:inline-block;border-radius:4px;padding:1px 6px;font-size:10px;margin-right:5px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}.tag.green{color:#8ce8c2;border-color:rgba(31,199,122,.32);background:rgba(31,199,122,.08)}.tag.gold{color:#ffd399;border-color:rgba(255,189,92,.3);background:rgba(255,189,92,.08)}.tag.blue{color:#b6c5ff;border-color:rgba(106,140,255,.35);background:rgba(106,140,255,.08)}.tag.red{color:#ffadad;border-color:rgba(240,82,82,.35);background:rgba(240,82,82,.08)}.tag.gray{color:#8c99aa}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:9px;background:#0c141f}.table-wrap table{width:100%;border-collapse:collapse;font-size:12px}.table-wrap th{text-align:left;color:var(--muted);font-weight:500;font-size:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:#0d1622;white-space:nowrap}.table-wrap td{padding:10px 12px;border-bottom:1px solid #172332;vertical-align:middle}.table-wrap tr:last-child td{border-bottom:none}.table-wrap td.name{color:#eef3fc}.table-wrap td.code{font-family:Consolas,monospace;color:#dce6f5}.table-foot{display:flex;justify-content:space-between;gap:12px;padding:8px 2px 0;color:var(--muted);font-size:10px;line-height:1.65}.empty{padding:38px 14px;text-align:center;color:var(--muted)}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed #1b2838;font-size:12px}.kv:last-child{border:0}.kv span{color:var(--muted)}.kv b{font-weight:500;text-align:right}.tabs{display:flex;gap:4px;margin:4px 0 10px;flex-wrap:wrap}.tab{padding:7px 12px;border-radius:6px;cursor:pointer;font-size:12px;color:var(--muted);border:1px solid transparent}.tab:hover{color:#fff}.tab.on{background:#152335;color:#cbd7ff;border-color:#2a3f5c}
+.stage-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}.stage-list{display:flex;flex-direction:column;gap:10px}.stage-card{padding:13px 14px;cursor:pointer}.stage-card.on{border-color:#4a62d8;box-shadow:0 0 0 1px rgba(74,98,216,.35)}.stage-card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}.stage-card h4{margin:0;font-size:13px}.stage-card .meta{margin:8px 0 4px}.detail{padding:16px 18px;min-height:400px}.detail h2{font-size:18px;margin:0 0 2px}.detail .sid{color:var(--dim);font-size:10px;margin-bottom:10px}.rule{margin:10px 0}.rule .k{font-size:10px;color:var(--muted);margin-bottom:4px}.rule code{display:block;background:#0a111a;border:1px solid #182536;border-radius:6px;padding:8px 10px;color:#c3d0e2;white-space:pre-wrap;word-break:break-word;font:11px/1.65 Consolas,monospace}
+.field{display:flex;align-items:center;gap:8px;margin:8px 0}.field label{color:var(--muted);min-width:88px;font-size:12px}.field input,.field select{background:#0b131e;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 8px;font-size:12px}.notice{font-size:11px;line-height:1.75;color:var(--muted);background:rgba(106,140,255,.06);border:1px solid rgba(106,140,255,.18);border-radius:8px;padding:10px 12px;margin:10px 0}.placeholder{padding:52px 20px;text-align:center}.placeholder .big{font-size:30px;margin-bottom:8px;opacity:.55}.placeholder h2{font-size:16px;margin:0 0 6px;color:#b9c4d4}.placeholder p{color:var(--muted);font-size:12px;margin:0}
+.log{background:#080d14;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:11px/1.75 Consolas,monospace;color:#9fb0c5;max-height:180px;overflow:auto;white-space:pre-wrap}.toast{position:fixed;right:22px;bottom:22px;max-width:480px;background:#162235;border:1px solid #35506f;border-radius:9px;padding:11px 14px;color:#dbe6f3;font-size:12px;z-index:99;display:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}.loading{position:fixed;inset:0;background:rgba(5,9,15,.72);display:none;align-items:center;justify-content:center;z-index:80;flex-direction:column;gap:12px;color:#dce7f6}.loading .bar{width:250px;height:3px;background:#1c2c42;border-radius:2px;overflow:hidden}.loading .bar i{display:block;width:40%;height:100%;background:#6a8cff;border-radius:2px;animation:slide 1.2s infinite ease-in-out}@keyframes slide{0%{margin-left:-40%}100%{margin-left:100%}}
+.footer-note{margin-top:14px;color:var(--dim);font-size:10px;line-height:1.8}.warnbar{background:rgba(255,189,92,.08);border:1px solid rgba(255,189,92,.25);color:#ffdbab;border-radius:8px;padding:9px 12px;font-size:11px;margin-bottom:13px}
+label.check{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:6px 9px;margin:3px 5px 3px 0;color:#c4d0e0;cursor:pointer}.check input{accent-color:#6a8cff}
+@media(max-width:1250px){.stat-grid{grid-template-columns:repeat(2,1fr)}.stage-layout,.two{grid-template-columns:1fr}}
+.ide-page{background:#f3f5f8;color:#1d2733;margin:-18px -22px -24px;padding:16px 20px;border-radius:10px;min-height:calc(100vh - 60px)}
+.ide-page .page-head h1{color:#172435}.ide-page .page-head .sub{color:#607086}.ide-page .page-head .mode{background:#e6edf5;color:#496079;border-color:#d4deea}
+.ide-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fff;border:1px solid #d5dde7;border-radius:7px;padding:8px 10px;margin-bottom:9px;font-size:12px;color:#33465b}
+.ide-toolbar input{background:#fff;border:1px solid #c7d2df;color:#1d2733;border-radius:5px;padding:5px 7px;font:11px Consolas,monospace}
+.ide-btn{background:#fff;border:1px solid #c7d2df;color:#22364d;border-radius:5px;padding:5px 10px;cursor:pointer;font-size:12px}
+.ide-btn:hover{background:#eef3f9}.ide-btn.primary{background:#2d6a4f;color:#fff;border-color:#2d6a4f}.ide-btn.primary:hover{background:#245a42}
+.ide-grid{display:grid;grid-template-columns:215px minmax(0,1fr) 275px;grid-template-rows:minmax(360px,56vh) minmax(170px,25vh);gap:8px}
+.ide-panel{background:#fff;border:1px solid #d5dde7;border-radius:7px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.ide-title{display:flex;align-items:center;gap:8px;background:#e9eef5;border-bottom:1px solid #d5dde7;color:#3a4d63;font-size:11px;font-weight:700;padding:6px 9px;flex:none}
+.ide-title .ide-btn{padding:2px 7px;font-size:10px}
+.ide-files{grid-row:1/3;min-height:0}
+#ideFiles{overflow:auto;flex:1;padding:4px;font-size:12px}
+.ide-file{padding:5px 7px;border-radius:4px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#25384f}
+.ide-file:hover{background:#eef3f9}.ide-file.on{background:#dce9f8;font-weight:700}.ide-file.dir{color:#1f5f53}.ide-file .sz{float:right;color:#93a1b3;font-size:10px;margin-left:8px}
+.ide-editor-wrap{min-width:0;min-height:0}
+.ide-editor-top{display:flex;align-items:center;gap:10px;background:#e9eef5;border-bottom:1px solid #d5dde7;padding:6px 10px;font-size:12px;color:#33465b;flex:none}
+#ideFileLabel{font-family:Consolas,monospace;font-weight:700}#ideDirty{color:#ad6800;font-size:11px}
+.ide-editor-row{display:flex;flex:1;min-height:0;background:#fff}
+#ideGutter{flex:none;width:42px;background:#f4f7fb;border-right:1px solid #e2e8ef;color:#93a1b3;text-align:right;padding:9px 6px 9px 0;font:13px/1.55 Consolas,monospace;overflow:hidden;white-space:pre;user-select:none}
+#ideEditor{flex:1;border:0;outline:0;resize:none;background:#fff;color:#16283b;padding:9px 12px;font:13px/1.55 Consolas,"Microsoft YaHei",monospace;tab-size:4;white-space:pre;overflow:auto}
+#ideEditor[readonly]{background:#fafbfd;color:#455569}
+.ide-right{min-height:0}#ideVars{overflow:auto;flex:1;padding:8px 10px;font-size:11px;line-height:1.65;color:#2b4058}
+.ide-console-wrap{grid-column:2/4;min-height:0}
+#ideConsole{flex:1;margin:0;padding:9px 11px;overflow:auto;background:#f9fbfd;color:#24384e;font:12px/1.55 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;word-break:break-word}
+.ide-varkv{margin:3px 0;color:#3e536b}.ide-varkv b{color:#1c3349}.ide-note{color:#6f8093;font-size:11px;line-height:1.7;margin-top:7px}
+.gear{margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;width:30px;height:30px;color:#c7d3e2;cursor:pointer;font-size:16px;line-height:1}.gear:hover{background:#16233a;color:#fff}
+.xing-shell{display:grid;grid-template-columns:260px minmax(0,1fr);gap:12px}
+.xing-left h3{margin:0 0 10px}.form-row{display:flex;align-items:center;gap:10px;margin:8px 0;color:#c4d0e0;font-size:12px}.form-row span{min-width:64px;color:#8795a8}.form-row input,.form-row select{flex:1;background:#0b131e;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:7px 8px;font-size:12px}
+.xing-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(320px,1fr) minmax(220px,1fr);gap:12px;height:calc(100vh - 190px)}
+.xing-code{grid-column:1;grid-row:1/3;overflow:auto}.xing-curve{grid-column:2;grid-row:1}.xing-data{grid-column:2;grid-row:2;overflow:auto}
+.xing-code pre{white-space:pre-wrap;word-break:break-word;font:11px/1.6 Consolas,monospace;color:#9fb0c5;margin:8px 0 0;max-height:calc(100vh - 260px);overflow:auto}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:8px}.form-grid .kv{display:flex;flex-direction:column;gap:4px;color:#8795a8;font-size:11px}.form-grid input{background:#0b131e;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:7px 8px;font-size:12px}
+#advHoldingsTable{width:100%;font-size:11px}
+.chart-svg{background:#0a111a;border:1px solid #182536;border-radius:8px}
+@media(max-width:1200px){.xing-shell{grid-template-columns:1fr}.xing-grid{grid-template-columns:1fr;height:auto}.xing-code,.xing-curve,.xing-data{grid-column:1}.xing-code{grid-row:1}.xing-curve{grid-row:2}.xing-data{grid-row:3}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">B</div><div><b>Bubble</b><small>v0.1 测试版 · 模拟盘</small></div><button class="gear" onclick="go('advanced')" title="高级设置">⚙</button></div>
+    <div class="nav-title">工作台</div>
+    <div class="nav-item on" data-page="home">◈ 首页总览</div>
+    <div class="nav-item" data-page="funds">◉ 整体资金情况</div>
+    <div class="nav-item" data-page="sim">◫ 模拟账户</div>
+    <div class="nav-item" data-page="live">▣ 实盘账户</div>
+    <div class="nav-title">策略</div>
+    <div class="nav-item" data-page="stage">◇ Stage 仓库</div>
+    <div class="nav-item" data-page="research">⌕ 策略研究</div>
+    <div class="nav-item" data-page="xing">⌨ 邢不行尾盘战法</div>
+    <div class="nav-item" data-page="market">∿ 行情与图表</div>
+    <div class="nav-title">系统</div>
+    <div class="nav-item" data-page="settings">⚙ 风控与设置</div>
+    <div class="nav-item" data-page="help">? 帮助 / 关于</div>
+    <div class="side-foot"><span class="dot"></span>模拟盘 · 不接实盘<br>每天 15:00 自动模拟<br><span id="sideRoot"></span></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">Bubble v0.1 测试版 <span class="muted">/ 模拟盘</span></div>
+      <div class="chip" id="scChip"><span class="led"></span><span>当前 Scenario：—</span></div>
+      <div class="chip"><span class="led" style="background:#ffbd5c"></span><span>每天 15:00 自动模拟</span></div>
+      <button class="btn small" id="runBtn" onclick="runSim()">运行今日模拟</button>
+      <button class="btn small" onclick="exitBubble()">退出 Bubble</button>
+    </header>
+    <main class="content">
+      <section class="page on" id="page-home">
+        <div class="page-head"><h1>首页总览</h1><div class="sub">Bubble v0.1 · 只做模拟盘；实盘下个版本开发</div><div class="right"><span class="mode">原型示意 → 桌面版</span></div></div>
+        <div class="warnbar">v0.1 测试版：只做模拟盘。不连接券商、不登录同花顺、不提交任何真实订单；“实盘账户 / 整体资金情况”为占位空态。</div>
+        <div class="stat-grid" id="homeStats"></div>
+        <div class="card scenario" id="scenarioCard"></div>
+        <div class="card" style="padding:12px 14px 8px;margin-bottom:14px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><h3 style="margin:0;font-size:13px">今日候选 / 主模拟账户</h3><span class="tiny" id="candNote"></span></div>
+          <div class="table-wrap" id="homeCandWrap"></div>
+          <div class="table-foot"><span>命中数 = 符合的不同 stage 数量；K线组合 = 任一形态命中，最高 +0.3；权重 = 命中 stage 数 × 1.0 + K线组合命中 × 0.3；同股只买一次，排最前的 stage 为 owner。</span><span>模拟盘 · 独立账本</span></div>
+        </div>
+        <div class="two">
+          <div class="card card-pad"><h3>工作流程 <span class="tiny">v0.1</span></h3><div class="steps"><span class="step on">1 导入 stage（带 Scenario 前提）</span><span class="step on">2 静态校验</span><span class="step on">3 模拟运行</span><span class="step">4 3 个月验证</span><span class="step">5 人工特批 / 晋级</span></div><div class="footer-note">模拟盘可用全部 stage；每个 stage 有独立验证小账本。每日 15:00 数据到齐后自动运行（需要 Bubble 窗口打开；数据缺失当天不跑、不造数）。</div></div>
+          <div class="card card-pad"><h3>最近运行</h3><div id="lastRunInfo"></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-funds">
+        <div class="page-head"><h1>整体资金情况</h1><div class="sub">只显示实盘账户 · 模拟数字不混入</div></div>
+        <div id="fundsBody"></div>
+      </section>
+
+      <section class="page" id="page-sim">
+        <div class="page-head"><h1>模拟账户</h1><div class="sub">主模拟账户（多 stage 合并）+ 每个 stage 独立验证小账本 · 完全隔离</div><div class="right"><span class="mode">只做模拟</span></div></div>
+        <div class="stat-grid" id="simStats"></div>
+        <div class="card" style="padding:12px 14px 10px;margin-bottom:14px">
+          <div class="tabs" id="simTabs"></div>
+          <div id="simAccount"></div>
+        </div>
+        <div class="card card-pad"><h3>主模拟账户候选（最近运行）</h3><div class="table-wrap" id="simCandWrap"></div></div>
+      </section>
+
+      <section class="page" id="page-live">
+        <div class="page-head"><h1>实盘账户</h1><div class="sub">v0.1 只做模拟盘 · 实盘接口预留</div></div>
+        <div id="liveBody"></div>
+      </section>
+
+      <section class="page" id="page-stage">
+        <div class="page-head"><h1>Stage 仓库</h1><div class="sub">全局共享 · Scenario 前提 · 验证状态侧车（不写 stage JSON）</div><div class="right"><input type="file" id="stageFile" accept=".json" style="display:none" onchange="importStageFile(this)"><button class="btn primary" onclick="document.getElementById('stageFile').click()">＋ 导入 stage</button></div></div>
+        <div class="stage-layout">
+          <div class="stage-list" id="stageList"></div>
+          <div class="card detail" id="stageDetail"></div>
+        </div>
+        <div class="footer-note">导入只接受 schema_version 2 + scenarios 的 stage JSON；同名默认不覆盖；文件 hash 变化 → 状态自动回到“未验证”。模拟盘可运行所有 stage；人工特批在 v0.1 仅记录（实盘下版本）。</div>
+      </section>
+
+      <section class="page" id="page-research">
+        <div class="page-head"><h1>策略研究</h1><div class="sub">添加/导入 v2 stage · 校验 · 模拟运行 · 研究记录</div></div>
+        <div class="card card-pad" style="margin-bottom:14px"><h3>研究回测（v0.1 基础版）</h3><div class="notice">单 stage；最近约 20 个交易日的在线 K 线回放；历史广度用涨跌家数从 K 线估算（ST/历史跌停价未知，属近似）；<b>只用于研究，不是前向验证证据，不改变 stage 验证状态</b>。首次运行需拉全市场约 80 日 K 线（约 60 秒左右，视网络）。</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="muted">研究 stage：</span><select id="researchStage" style="background:#0b131e;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 8px"></select><span class="muted">回放天数：</span><input id="researchDays" type="number" min="5" max="40" value="20" style="width:70px;background:#0b131e;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 8px"><button class="btn primary" onclick="runResearch()">运行研究回测</button></div></div>
+        <div class="card card-pad" style="margin-bottom:14px"><h3>本地历史回测（更完整的策略回测）</h3><div class="notice">单 stage；用本地历史数据（`stock data/` 2010–2025 + 上证 + 每日广度）回测，**应用 stage 的 Scenario 前提日期过滤**、按所选板块股票池；Stage4 精确成交/成本/T+1；不改变验证状态；不含多 stage 权重合并。需要本机有历史数据（源码目录可用；便携 exe 需把 `stock data/`、`data/cache/index`、`data/derived` 放到 exe 同目录或设置 BUBBLE_V01_HISTORY_ROOT）。数据区间最长 2010-01-04~2025-03-31。</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="muted">开始：</span><input id="btStart" value="2024-01-01" style="width:110px;background:#0b131e;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 8px"><span class="muted">结束：</span><input id="btEnd" value="2025-03-31" style="width:110px;background:#0b131e;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 8px"><button class="btn primary" onclick="runLocalBacktest()">运行本地历史回测</button></div><div id="localBtBox" style="margin-top:8px"></div></div>
+        <div class="card card-pad" style="margin-bottom:14px"><h3>多 stage 并行分仓回测（研究近似）</h3><div class="notice">选择 2–6 个 stage；资金按权重分给每个 stage 独立运行（默认等权），合并权益曲线。每个 stage 仍按自身 scenarios 过滤；**不是 v0.1 模拟账户 A 规则**（不做合并去重、owner、W 权重分配），不能替代模拟/前向验证；不改变验证状态。2 个 stage 耗时约为单 stage 的 2 倍。</div><div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap"><div><div class="tiny">选择 stage（按住 Ctrl 多选）</div><select id="multiStages" multiple size="4" style="min-width:300px;background:#0b131e;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 8px"></select></div><div><div class="tiny">权重（可选）</div><input id="multiWeights" placeholder="如 1,1 或 0.6,0.4" style="width:160px;background:#0b131e;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 8px"><div style="margin-top:8px"><button class="btn primary" onclick="runMultiBacktest()">运行多 stage 回测</button></div></div></div><div id="multiBtBox" style="margin-top:8px"></div></div>
+        <div class="card card-pad"><h3>研究记录</h3><div id="researchBox"><div class="empty">尚无研究记录</div></div></div>
+      </section>
+
+      <section class="page" id="page-xing">
+        <div class="page-head"><h1>邢不行尾盘战法</h1><div class="sub">左设置 → 开始运行 → 右侧三块（代码运行情况 / 策略曲线 / 真实数据）</div></div>
+        <div class="xing-shell" id="xingShell">
+          <aside class="card card-pad xing-left">
+            <h3>回测设置</h3>
+            <div class="notice" id="xingState">加载中…</div>
+            <div class="form-row"><span>初始资金</span><input id="xingCapital" type="number" value="100000"></div>
+            <div class="form-row"><span>卖出规则</span><select id="xingRule">
+              <option value="930">次日 9:30 卖出</option><option value="940">次日 9:40 卖出</option>
+              <option value="950">次日 9:50 卖出</option><option value="1000">次日 10:00 卖出</option>
+              <option value="1">持有 1 日</option><option value="3">持有 3 日</option>
+              <option value="5">持有 5 日</option><option value="10">持有 10 日</option>
+            </select></div>
+            <button class="btn primary" id="xingRunBtn" onclick="xingStart()">▶ 开始运行</button>
+            <div class="footer-note">运行对象 = 邢不行 main.py（全市场历史）；卖出规则只影响右侧曲线，不影响 main.py 本身。</div>
+          </aside>
+          <div class="xing-right" id="xingRight">
+            <div class="xing-grid">
+              <div class="card card-pad xing-code"><h3>代码 / 运行情况</h3><pre id="xingLog">尚未运行。点左侧“开始运行”。</pre></div>
+              <div class="card card-pad xing-curve"><h3>策略曲线</h3><div id="xingCurve"><div class="empty">运行完成后显示权益/回撤曲线与指标</div></div></div>
+              <div class="card card-pad xing-data"><h3>真实数据</h3><div id="xingData"><div class="empty">运行完成后显示尾盘数据分析.csv 信号明细</div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-advanced">
+        <div class="page-head"><h1>高级设置</h1><div class="sub">人工录入实盘账户 / 持仓 / 95-5 资金现状（不接券商、不自动交易）</div><div class="right"><span class="mode">人工录入</span></div></div>
+        <div class="card card-pad"><h3>实盘账户概况</h3><div class="form-grid" id="advOverview"></div></div>
+        <div class="card card-pad"><h3>实盘持仓明细</h3><div class="table-wrap"><table id="advHoldingsTable"></table></div><button class="btn small" onclick="advAddHolding()">＋ 新增持仓</button></div>
+        <div class="card card-pad"><h3>95/5 资金现状</h3><div class="form-grid" id="advAlloc"></div><div id="advAllocSummary"></div></div>
+        <div style="display:flex;gap:10px;margin-top:12px"><button class="btn primary" onclick="advSave()">保存实盘数据</button><button class="btn" onclick="advClear()">清空人工实盘数据</button></div>
+        <div class="footer-note">仅本地记录；不接券商、不自动下单、不自动调仓、不影响模拟账户。保存时间自动记录。</div>
+      </section>
+
+      <section class="page" id="page-market">
+        <div class="page-head"><h1>行情与图表</h1><div class="sub">只做指数/ETF 等 · 16:00 后 EOD；不做实时 · 排除 5% 主动股票和余额宝</div></div>
+        <div class="card card-pad"><h3>当前市场快照</h3><div id="marketInfo"></div><div class="notice">显示最近一次模拟运行的上证/广度数据；下方 EOD 图表按需拉取最新日线（非实时、不显示模拟/实盘账户数字）。</div></div>
+        <div class="card card-pad" style="margin-top:14px"><h3>指数 / ETF EOD 行情 <span class="tiny">按需拉取最新日线；非实时</span></h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="chartSymbol" style="background:#0b131e;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 8px"><option value="sh000001">上证指数</option><option value="sh000300">沪深300</option><option value="sh510300">沪深300ETF</option><option value="sh510880">红利ETF</option><option value="sh511010">国债ETF</option><option value="sh518880">黄金ETF</option></select><button class="btn primary" onclick="loadChart()">加载 EOD 图表</button></div><div id="chartBox" style="margin-top:10px"><div class="empty">选择指数/ETF 后加载 EOD 日线（约 1–2 秒）；不显示主动股票或余额宝。</div></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-head"><h1>风控与设置</h1><div class="sub">模拟盘版 · 不接券商/实盘</div></div>
+        <div class="two">
+          <div>
+            <div class="card card-pad"><h3>账户可交易资格池</h3><div id="poolChoices"></div><div class="footer-note">ST/*ST/退市整理、新股正常保留，不默认剔除；不预查券商权限（v0.1 无实盘）。改板块 → 旧验证/人工特批失效，需要重验或重新特批。北交所 v0.1 不自动纳入。</div><div style="margin-top:10px"><button class="btn primary" onclick="savePool()">保存股票池</button></div></div>
+            <div class="card card-pad" style="margin-top:14px"><h3>模拟设置</h3><div class="kv"><span>主模拟账户初始资金</span><b id="setInitMain">—</b></div><div class="kv"><span>每个验证小账本初始资金</span><b id="setInitVal">—</b></div><div class="kv"><span>自动运行</span><b>每天 15:00 触发（数据到齐后；Bubble 窗口需打开）</b></div><div class="kv"><span>数据缺失</span><b>当天报错不跑；不造数、不用旧数据</b></div><div style="margin-top:8px"><button class="btn small" onclick="changeInitialCash()">修改默认初始资金（仅新建账户生效）</button></div></div>
+          </div>
+          <div>
+            <div class="card card-pad"><h3>风控（v0.1 模拟盘）</h3><div id="riskInfo"></div></div>
+            <div class="card card-pad" style="margin-top:14px"><h3>运行日志 <span class="tiny">最近 80 行</span></h3><div class="log" id="logBox"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-help">
+        <div class="page-head"><h1>帮助 / 关于</h1></div>
+        <div class="card card-pad"><h3>Bubble v0.1 测试版</h3><div class="kv"><span>定位</span><b>只做模拟盘的 Windows 桌面测试版</b></div><div class="kv"><span>Scenario</span><b>阶段 2 旧 A/B/C/D（无滞回）</b></div><div class="kv"><span>Stage</span><b>schema_version 2 + scenarios；全局共享；侧车验证状态</b></div><div class="kv"><span>权重</span><b>1.0×命中stage数 + 0.3×K线组合是否命中（最高+0.3）</b></div><div class="kv"><span>验证</span><b>60 交易日 / ≥5 笔平仓 / 收益 / 回撤 / Calmar 等，显式晋级</b></div><div class="kv"><span>实盘</span><b>下个版本开发：不登录、不下单、不接条件单</b></div><div class="notice">本程序不构成投资建议；示例 stage 非推荐。免费行情数据可能延迟/缺失；数据不完整时当天不运行。v0.1 未实现：实盘、条件单、5%真实子账本、永久95%真实执行、独立历史回测、完整邮件/APP等。</div></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="loading" id="loading"><div>正在获取行情并运行模拟（约 30–60 秒）…</div><div class="bar"><i></i></div></div>
+<div class="toast" id="toast"></div>
+<script>
+window.addEventListener('error',e=>{try{fetch('/api/log_client',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(['JS error: '+e.message+' @ '+e.filename+':'+e.lineno+':'+e.colno])})}catch(_){}});
+window.addEventListener('unhandledrejection',e=>{try{fetch('/api/log_client',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(['JS unhandled rejection: '+(e.reason&&e.reason.message||e.reason||'')])})}catch(_){}});
+if(!window.pywebview){
+  const call=async(name,...args)=>{
+    try{
+      let r;
+      try{ r=await fetch('/api/'+name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args)}); }
+      catch(firstErr){
+        await new Promise(ok=>setTimeout(ok,900));
+        try{ r=await fetch('/api/'+name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args)}); }
+        catch(secondErr){
+          try{fetch('/api/log_client',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(['UI API '+name+' fetch failed after retry: '+(secondErr&&secondErr.message||secondErr)])})}catch(_){}
+          throw new Error('无法连接 Bubble 后台。可能是你还在用旧的浏览器标签页（后台重启后端口已变化），或 Bubble 已退出。请重新双击 Bubble.exe，并用新弹出的页面/网址；旧标签页请关闭。');
+        }
+      }
+      let j=null; try{j=await r.json()}catch(e){}
+      if(!r.ok){const err=new Error((j&&j.error)||('HTTP '+r.status));try{fetch('/api/log_client',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(['UI API '+name+' failed: '+err.message])})}catch(_){};throw err}
+      return j;
+    }catch(err){
+      try{fetch('/api/log_client',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(['UI API '+name+' fetch failed: '+(err&&err.message||err)])})}catch(_){}
+      throw err;
+    }
+  };
+  window.pywebview={api:new Proxy({},{get:(_,name)=>(...args)=>call(name,...args)})};
+  window.dispatchEvent(new Event('pywebviewready'));
+}
+let ST=null, page='home', simTab='main', selStage=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(Number(n)||0).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const SC={bull:'牛市',bear:'熊市',oscillation:'震荡市',insufficient:'数据不足'};
+function toast(msg,ms=5000){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',ms)}
+function loading(on){$('loading').style.display=on?'flex':'none'}
+function go(p){page=p;document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='page-'+p));document.querySelectorAll('.nav-item').forEach(e=>e.classList.toggle('on',e.dataset.page===p));render();if(p==='xing')xingInit();if(p==='advanced')advInit();}
+document.querySelectorAll('.nav-item').forEach(e=>e.onclick=()=>go(e.dataset.page));
+function api(name,...args){if(!window.pywebview||!window.pywebview.api) return Promise.reject(new Error('请通过 Bubble 桌面程序打开'));return window.pywebview.api[name](...args)}
+let IDE={project:'',python:'',rel:null,dir:'',editable:false,dirty:false,inited:false};
+function ideSetDirty(v){IDE.dirty=!!v;$('ideDirty').textContent=IDE.dirty?'● 未保存':''}
+function ideLines(){const n=Math.max(1,$('ideEditor').value.split('\n').length);let s='';for(let i=1;i<=n;i++)s+=i+(i<n?'\n':'');$('ideGutter').textContent=s}
+function ideRenderFiles(l){
+  IDE.dir=l.dir||'';IDE.project=l.project||IDE.project;if(l.project)$('ideProject').value=l.project;
+  const ents=l.entries||[];let h='';
+  if(l.parent!==null&&l.parent!==undefined)h+=`<div class="ide-file dir" onclick="ideList('${esc(l.parent)}')">⬆ 上一级</div>`;
+  h+=ents.map(e=>e.kind==='dir'
+    ? `<div class="ide-file dir" onclick="ideList('${esc(e.rel)}')">▸ ${esc(e.name)}/ <span class="sz">${e.count>=0?e.count+' 项':''}</span></div>`
+    : `<div class="ide-file ${IDE.rel===e.rel?'on':''}" onclick="ideOpen('${esc(e.rel)}')" title="${esc(e.rel)}">${e.editable?'🐍 ':'📄 '}${esc(e.name)}<span class="sz">${e.size>1024?(e.size/1024).toFixed(0)+'K':e.size+'B'}</span></div>`
+  ).join('');
+  if(!ents.length)h+='<div class="ide-note" style="padding:8px">目录为空</div>';
+  if(l.note)h+=`<div class="ide-note" style="padding:8px">${esc(l.note)}</div>`;
+  $('ideFiles').innerHTML=h;
+}
+async function ideList(dir=''){try{const l=await api('research_list',dir);ideRenderFiles(l)}catch(e){toast('列文件失败：'+e.message,8000)}}
+async function ideLoad(){
+  try{
+    const s=await api('research_ide_state');IDE.inited=true;IDE.project=s.project||'';IDE.python=s.python||'';
+    $('ideProject').value=IDE.project;$('idePython').value=IDE.python;
+    if(s.listing)ideRenderFiles(s.listing);
+    if(!IDE.rel){const ents=(s.listing&&s.listing.entries)||[];const ent=ents.find(e=>e.kind==='file'&&e.name==='main.py')||ents.find(e=>e.kind==='file'&&e.editable);if(ent)await ideOpen(ent.rel)}
+  }catch(e){$('ideFiles').innerHTML='<div class="ide-note" style="padding:8px">无法加载项目：'+esc(e.message)+'</div>'}
+}
+async function ideOpen(rel){
+  if(IDE.dirty&&!confirm('当前脚本未保存，仍要打开 '+rel+' 吗？'))return;
+  try{
+    const r=await api('research_read',rel);IDE.rel=rel;IDE.editable=!!r.editable;
+    $('ideEditor').value=r.text||'';$('ideEditor').readOnly=!r.editable;
+    $('ideFileLabel').textContent=r.rel+(r.editable?'':'（只读）');ideSetDirty(false);ideLines();$('ideEditor').scrollTop=0;
+    if(IDE.dir)await ideList(IDE.dir).catch(()=>{});
+  }catch(e){toast('打开失败：'+e.message,9000)}
+}
+async function ideSave(){
+  if(!IDE.rel){toast('没有打开文件');return false}
+  if(!IDE.editable){toast('只读文件，不能保存');return false}
+  try{await api('research_save',IDE.rel,$('ideEditor').value);ideSetDirty(false);toast('已保存：'+IDE.rel);return true}
+  catch(e){toast('保存失败：'+e.message,9000);return false}
+}
+async function ideRun(){
+  if(!IDE.rel){toast('请先打开 .py 文件');return}
+  if(IDE.editable){const ok=await ideSave();if(!ok)return}
+  loading(true);$('ideConsole').textContent='▶ 正在运行 '+IDE.rel+' …（外部 Python；大项目可能需数分钟）';$('ideVars').innerHTML='<div class="ide-note">运行中…</div>';
+  try{
+    const r=await api('research_run',IDE.rel);
+    $('ideConsole').textContent=(r.output||'(无输出)')+(r.output_truncated?'\n…（输出过长，已截断）':'');
+    $('ideVars').innerHTML=`<div class="ide-varkv"><b>脚本</b> ${esc(r.rel)}</div><div class="ide-varkv"><b>退出码</b> ${r.exit_code} · ${r.ok?'成功':'失败'} · ${r.elapsed}s</div><div class="ide-varkv"><b>Python</b> ${esc(r.python)}</div><div class="ide-note">${esc(r.note)}</div>`;
+    toast(r.ok?'运行完成（exit 0）':'运行结束，exit '+r.exit_code,8000);await ideList(IDE.dir||'');
+  }catch(e){$('ideConsole').textContent='运行失败：'+e.message;toast('运行失败：'+e.message,10000)}
+  finally{loading(false)}
+}
+async function ideSetProject(){try{const s=await api('set_research_project',$('ideProject').value.trim());IDE.project=s.project;IDE.rel=null;IDE.dirty=false;ideRenderFiles(s.listing);toast('项目已切换')}catch(e){toast('打开项目失败：'+e.message,9000)}}
+async function ideSetPython(){try{const s=await api('set_research_python',$('idePython').value.trim());IDE.python=s.python;$('idePython').value=IDE.python;toast('Python 已切换')}catch(e){toast('设置 Python 失败：'+e.message,9000)}}
+async function ideNew(){const n=prompt('新脚本文件名（.py，保存在当前项目根）','my_strategy.py');if(!n)return;let rel=n.trim();if(!rel.endsWith('.py'))rel+='.py';if(rel.includes('/')||rel.includes('\\')){toast('暂时只支持项目根目录的新文件');return}try{await api('research_save',rel,'# '+rel+'\nimport pandas as pd\nprint("hello Bubble IDE")\n');await ideList('');await ideOpen(rel);toast('已新建 '+rel)}catch(e){toast('新建失败：'+e.message,9000)}}
+document.addEventListener('keydown',e=>{if(page==='xing'&&e.key==='F5'){e.preventDefault();xingStart()}});
+let XING={runId:null,timer:null};
+async function xingInit(){try{const st=await api('xingbuxing_state');const ok=st.project_exists&&st.main_exists;$('xingState').innerHTML=ok?`项目：<b>${esc(st.project)}</b><br>${st.data_exists?'已有尾盘数据分析.csv（可直接看数据/曲线）':'尚未生成尾盘数据分析.csv，需运行 main.py'}`:'未找到邢不行项目或 main.py。';if(st.running&&st.running.length){XING.runId=st.running[0];xingPoll();}}catch(e){$('xingState').textContent='读取状态失败：'+e.message;}}
+async function xingStart(){loading(true);try{const r=await api('xingbuxing_start',{});XING.runId=r.run_id;$('xingLog').textContent='开始运行 main.py …\n';toast('已开始运行邢不行 main.py');xingPoll();}catch(e){toast('启动失败：'+e.message,10000);}finally{loading(false);}}
+async function xingPoll(){if(!XING.runId)return;try{const st=await api('xingbuxing_status',XING.runId);const el=$('xingLog');el.textContent=(st.lines||[]).slice(-300).join('\n');el.scrollTop=el.scrollHeight;if(st.running){XING.timer=setTimeout(xingPoll,1000);}else{xingFinished(st);}}catch(e){toast('读取运行状态失败：'+e.message,8000);}}
+async function xingFinished(st){const lines=(st.lines||[]).slice(-300).join('\n');$('xingLog').textContent=lines+(st.returncode===0?'\n\n=== 运行完成 ===':'\n\n=== 运行结束 exit '+st.returncode+' ===');const rule=$('xingRule').value,cap=Number($('xingCapital').value)||100000;try{const c=await api('xingbuxing_curve',rule,cap);xingRenderCurve(c);const d=await api('xingbuxing_data',200);xingRenderData(d,rule);}catch(e){toast('生成曲线/数据失败：'+e.message,10000);}}
+function xingRenderCurve(c){const pts=c.points||[];let svg='';if(pts.length>1){const vals=pts.map(p=>p.equity),mn=Math.min(...vals),mx=Math.max(...vals),W=900,H=220,pad=12;const line=vals.map((v,i)=>`${pad+i*(W-2*pad)/(vals.length-1)},${pad+(mx-v)/(mx-mn||1)*(H-2*pad)}`).join(' ');svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="220" class="chart-svg"><polyline fill="none" stroke="#6a8cff" stroke-width="2" points="${line}"/></svg>`;}$('xingCurve').innerHTML=`<div class="kv"><span>卖出规则</span><b>${esc(c.rule_label)}</b></div><div class="kv"><span>信号 / 胜率</span><b>${c.signals} / ${(c.win_rate*100).toFixed(1)}%</b></div><div class="kv"><span>总收益 / 最大回撤</span><b class="${c.total_return>=0?'red':'green'}">${(c.total_return*100).toFixed(2)}%</b><span> / </span><b class="green">${(c.max_drawdown*100).toFixed(2)}%</b></div><div class="kv"><span>期末权益</span><b>${fmt(c.final_equity)}</b></div>${svg}<div class="tiny">${esc(c.note)}</div>`;}
+function xingRenderData(d,rule){const rows=d.rows||[];const hd=['日期','代码','名称','1430收盘',(d.rules&&d.rules[rule])||rule];const body=rows.map(r=>`<tr><td>${esc(r.date)}</td><td class="code">${esc(r.code)}</td><td>${esc(r.name)}</td><td>${fmt(r.close_1430)}</td><td>${r.returns&&r.returns[rule]!=null?(r.returns[rule]*100).toFixed(2)+'%':'—'}</td></tr>`).join('');$('xingData').innerHTML=`<div class="tiny">共 ${d.total} 条信号；显示 ${rows.length} 条</div><div class="table-wrap"><table><thead><tr>${hd.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${body||'<tr><td colspan="5">—</td></tr>'}</tbody></table></div>`;}
+let ADV={data:null};
+const ADV_OV=[['broker','券商'],['account','账户/备注'],['date','数据日期'],['total_assets','总资产'],['available_cash','可用资金'],['today_pnl','今日盈亏'],['note','备注']];
+const ADV_ALLOC=[['permanent_stock','永久-股票'],['permanent_bond','永久-债券'],['permanent_gold','永久-黄金'],['permanent_cash','永久-现金'],['active_stock','主动-股票'],['active_cash','主动-现金'],['other','其他']];
+async function advInit(){try{ADV.data=await api('manual_real_get');}catch(e){ADV.data=null;}advRender();}
+function advRender(){if(!ADV.data){ADV.data={overview:{},holdings:[],allocation:{}};}$('advOverview').innerHTML=ADV_OV.map(([k,label])=>`<div class="kv"><span>${label}</span><input id="adv_${k}" value="${esc(ADV.data.overview[k]??'')}" oninput="ADV.data.overview['${k}']=this.value"></div>`).join('');$('advAlloc').innerHTML=ADV_ALLOC.map(([k,label])=>`<div class="kv"><span>${label}</span><input id="adv_a_${k}" type="number" step="0.01" value="${ADV.data.allocation[k]??''}" oninput="ADV.data.allocation['${k}']=this.value"></div>`).join('');advRenderHoldings();advRenderAllocSummary();}
+function advRenderHoldings(){const hs=ADV.data.holdings||[];const rows=hs.map((h,i)=>`<tr><td><input value="${esc(h.code)}" oninput="ADV.data.holdings[${i}].code=this.value"></td><td><input value="${esc(h.name)}" oninput="ADV.data.holdings[${i}].name=this.value"></td><td><input type="number" step="0.01" value="${esc(h.shares)}" oninput="ADV.data.holdings[${i}].shares=this.value"></td><td><input type="number" step="0.01" value="${esc(h.cost_price)}" oninput="ADV.data.holdings[${i}].cost_price=this.value"></td><td><input type="number" step="0.01" value="${esc(h.current_price)}" oninput="ADV.data.holdings[${i}].current_price=this.value"></td><td><input value="${esc(h.note)}" oninput="ADV.data.holdings[${i}].note=this.value"></td><td><button class="btn small" onclick="ADV.data.holdings.splice(${i},1);advRender()">删</button></td></tr>`).join('');$('advHoldingsTable').innerHTML=`<thead><tr><th>代码</th><th>名称</th><th>数量</th><th>成本价</th><th>现价</th><th>备注</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="7">暂无持仓</td></tr>'}</tbody>`;}
+function advAddHolding(){ADV.data.holdings.push({code:'',name:'',shares:'',cost_price:'',current_price:'',note:''});advRender();}
+async function advRenderAllocSummary(){try{const s=await api('manual_real_summary');const a=s.allocation||{},r=s.ratio||{};$('advAllocSummary').innerHTML=`<div class="kv"><span>永久95% 实际</span><b>${fmt(a.permanent)}（${r.permanent_actual!=null?(r.permanent_actual*100).toFixed(1):'—'}% / 目标95%）</b></div><div class="kv"><span>主动5% 实际</span><b>${fmt(a.active)}（${r.active_actual!=null?(r.active_actual*100).toFixed(1):'—'}% / 目标5%）</b></div><div class="kv"><span>永久内部</span><b>股 ${r.stock_actual!=null?(r.stock_actual*100).toFixed(1):'—'}% / 债 ${r.bond_actual!=null?(r.bond_actual*100).toFixed(1):'—'}% / 金 ${r.gold_actual!=null?(r.gold_actual*100).toFixed(1):'—'}% / 现金 ${r.cash_actual!=null?(r.cash_actual*100).toFixed(1):'—'}%</b></div>`;}catch(e){$('advAllocSummary').innerHTML='';}}
+async function advSave(){const data={overview:ADV.data.overview,holdings:ADV.data.holdings,allocation:ADV.data.allocation};try{await api('manual_real_save',data);toast('已保存人工实盘数据');ADV.data=await api('manual_real_get');advRender();}catch(e){toast('保存失败：'+e.message,10000);}}
+async function advClear(){if(!confirm('清空人工实盘数据？（可重新录入）'))return;try{ADV.data=await api('manual_real_clear');advRender();toast('已清空');}catch(e){toast('清空失败：'+e.message,10000);}}
+async function renderManualDisplay(){
+  let s=null;try{s=await api('manual_real_summary');}catch(e){}
+  const empty='<div class="card placeholder"><div class="big">◌</div><h2>尚未录入实盘数据</h2><p>去左上角齿轮“高级设置”录入实盘账户、持仓与 95/5 资金现状。</p></div>';
+  if(!s || s.total_assets==null){$('fundsBody').innerHTML=empty;$('liveBody').innerHTML=empty;return;}
+  const a=s.allocation||{},r=s.ratio||{};
+  $('fundsBody').innerHTML=`<div class="card card-pad"><div class="stat-grid" style="grid-template-columns:repeat(3,1fr)"><div class="card stat"><div class="lab">总资产</div><div class="val">${fmt(s.total_assets)}<small>元</small></div></div><div class="card stat"><div class="lab">可用资金</div><div class="val">${fmt(s.available_cash)}<small>元</small></div></div><div class="card stat"><div class="lab">持仓市值</div><div class="val">${fmt(s.position_value)}<small>元</small></div></div></div><div class="kv"><span>永久95% / 主动5%</span><b>${fmt(a.permanent)}（${r.permanent_actual!=null?(r.permanent_actual*100).toFixed(1):'—'}%）</b><span> / </span><b>${fmt(a.active)}（${r.active_actual!=null?(r.active_actual*100).toFixed(1):'—'}%）</b></div><div class="kv"><span>永久内部</span><b>股票 ${r.stock_actual!=null?(r.stock_actual*100).toFixed(1):'—'}% / 债券 ${r.bond_actual!=null?(r.bond_actual*100).toFixed(1):'—'}% / 黄金 ${r.gold_actual!=null?(r.gold_actual*100).toFixed(1):'—'}% / 现金 ${r.cash_actual!=null?(r.cash_actual*100).toFixed(1):'—'}%</b></div><div class="tiny">人工录入 · 保存于 ${esc(s.saved_at||'—')} · 非券商自动读取 · 不自动调仓</div></div>`;
+  const rows=(s.positions||[]).map(p=>`<tr><td class="code">${esc(p.code)}</td><td>${esc(p.name)}</td><td>${p.shares}</td><td>${fmt(p.cost_price)}</td><td>${fmt(p.current_price)}</td><td>${fmt(p.market_value)}</td><td class="${p.pnl>=0?'red':'green'}">${fmt(p.pnl)}（${p.pnl_pct!=null?(p.pnl_pct*100).toFixed(2)+'%':'—'}）</td></tr>`).join('');
+  $('liveBody').innerHTML=`<div class="card card-pad"><div class="kv"><span>券商 / 账户</span><b>${esc(s.broker||'—')} ${esc(s.account||'')}</b></div><div class="kv"><span>数据日期 / 今日盈亏</span><b>${esc(s.date||'—')} / ${fmt(s.today_pnl)}</b></div><div class="kv"><span>总资产 / 可用 / 持仓市值</span><b>${fmt(s.total_assets)} / ${fmt(s.available_cash)} / ${fmt(s.position_value)}</b></div><div class="table-wrap"><table><thead><tr><th>代码</th><th>名称</th><th>数量</th><th>成本</th><th>现价</th><th>市值</th><th>浮动盈亏</th></tr></thead><tbody>${rows||'<tr><td colspan="7">暂无持仓</td></tr>'}</tbody></table></div><div class="tiny">人工录入 · 非券商自动读取 · 不接实盘下单；去左上角齿轮修改</div></div>`;
+}
+async function load(){try{ST=await api('state');render()}catch(e){toast('加载失败：'+e.message,8000)}}
+window.addEventListener('pywebviewready',()=>load());
+setTimeout(()=>{if(!ST && window.pywebview) load()},1500);
+async function runSim(){loading(true);try{const r=await api('run_simulation');toast('模拟运行完成：'+(SC[r.scenario.state]||r.scenario.state)+'，候选 '+r.candidates.length+'，买入 '+r.bought.length);ST=await api('state');render()}catch(e){toast('运行失败：'+e.message,9000)}finally{loading(false)}}
+function statusTag(s){return s==='validated'?'<span class="tag green">模拟验证通过</span>':s==='manual_approved'?'<span class="tag gold">人工特批</span>':'<span class="tag gray">未验证</span>'}
+function scTag(list){return (list||[]).map(x=>`<span class="tag blue">${SC[x]||x}</span>`).join('')}
+function render(){
+  if(!ST) return;
+  const sc=ST.scenario, st=sc?sc.state:null;
+  const chip=$('scChip');chip.className='chip '+(st||'');chip.innerHTML=`<span class="led"></span><span>当前 Scenario：${st?SC[st]:'—'}</span>`;
+  $('sideRoot').textContent=ST.root||'';
+  if(st==='insufficient'){} // data insufficient
+  renderHome();renderSim();renderStages();renderSettings();renderMarket();ensureResearchSelect();loadResearchRuns();renderManualDisplay();
+}
+function scenarioCard(){
+  const sc=ST.scenario; if(!sc) return '<div class="empty">尚无运行记录；点击右上角“运行今日模拟”。</div>';
+  const yn=v=>v===true?'✓':v===false?'✗':'—';
+  return `<div class="row"><b style="font-size:15px">当前 Scenario</b><span class="tag ${sc.state==='bull'?'red':sc.state==='oscillation'?'gold':'blue'}">${SC[sc.state]||sc.state}</span><span class="tiny">数据日期 ${esc(sc.date)} · 阶段 2 旧 A/B/C/D 判定 · 无滞回</span></div><div class="steps"><span class="step ${sc.A?'on':''}">A ${yn(sc.A)} 上证收盘 &gt; MA5</span><span class="step ${sc.B?'on':''}">B ${yn(sc.B)} 上涨家数 ≥ 1800</span><span class="step ${sc.C?'on':''}">C ${yn(sc.C)} 跌停家数 &lt; 15</span><span class="step ${sc.D?'on':''}">D ${yn(sc.D)} 非“下跌后首次站上 MA5”</span><span class="step">${sc.state==='bull'?'牛市':sc.state==='oscillation'?'震荡市':sc.state==='bear'?'熊市':'数据不足'}</span></div>`;
+}
+function candidateTable(){
+  const r=ST.last_run; if(!r||!r.candidates||!r.candidates.length) return '<div class="empty">今日无候选（当前 Scenario 下没有 stage 选中股票，或尚无运行记录）。</div>';
+  let h='<table><thead><tr><th>股票代码</th><th>股票名称</th><th>命中 stage</th><th>命中数</th><th>K线组合</th><th>权重</th><th>收盘</th><th>owner</th><th>止盈 / 止损（owner）</th></tr></thead><tbody>';
+  for(const c of r.candidates){h+=`<tr><td class="code">${esc(c.code)}</td><td class="name">${esc(c.name)}</td><td>${c.stage_ids.map(esc).join(' + ')}</td><td>${c.hit_count}</td><td>${c.k_hit?'有':'—'}</td><td class="mono gold">${Number(c.weight).toFixed(2)}</td><td class="mono">${fmt(c.close)}</td><td>${esc(c.owner_stage)}</td><td class="tiny">${esc((c.take_profit||'')+' | '+(c.stop_loss||[]).join('; '))}</td></tr>`}
+  return h+'</tbody></table>';
+}
+function renderHome(){
+  const a=ST.accounts||{},m=a.main||{},ds=ST.stages||[];
+  $('homeStats').innerHTML=`
+    <div class="card stat"><div class="lab">主模拟账户总资产</div><div class="val">${fmt(m.equity)}<small>元</small></div><div class="foot">初始 ${fmt(m.initial_cash)} · 可用 ${fmt(m.cash)}</div></div>
+    <div class="card stat"><div class="lab">Stage 仓库</div><div class="val">${ds.length}<small>个 stage</small></div><div class="foot">模拟验证通过 ${ds.filter(x=>x.status==='validated').length} · 人工特批 ${ds.filter(x=>x.status==='manual_approved').length}</div></div>
+    <div class="card stat"><div class="lab">当前 Scenario</div><div class="val">${ST.scenario?SC[ST.scenario.state]:'—'}<small>${ST.scenario?ST.scenario.date:''}</small></div><div class="foot">${ST.scenario?('A'+ST.scenario.A+' B'+ST.scenario.B+' C'+ST.scenario.C+' D'+ST.scenario.D):'尚未运行'}</div></div>
+    <div class="card stat"><div class="lab">最近模拟运行</div><div class="val">${ST.last_run?ST.last_run.bought.length:'—'}<small>只买入</small></div><div class="foot">${ST.last_run?esc(ST.last_run.ran_at):'尚未运行'}</div></div>`;
+  $('scenarioCard').innerHTML=scenarioCard();$('homeCandWrap').innerHTML=candidateTable();
+  const r=ST.last_run;
+ $('lastRunInfo').innerHTML=r?`<div class="kv"><span>日期</span><b>${esc(r.date)}</b></div><div class="kv"><span>运行时间</span><b>${esc(r.ran_at||'—')}</b></div><div class="kv"><span>Scenario</span><b>${SC[r.scenario.state]||r.scenario.state}</b></div><div class="kv"><span>全市场快照</span><b>${r.data.quotes} 只 · 上涨 ${r.data.breadth.up_count} · 跌停 ${r.data.breadth.limit_down_count}</b></div><div class="kv"><span>全A广度（${r.data.breadth.source==='hithink'?'同花顺官方·含北交所/ST':'腾讯回退·含ST不含北交所'}）</span><b>有效 ${r.data.breadth.total} 只 · 上涨 ${r.data.breadth.up_count} · 跌停 ${r.data.breadth.limit_down_count}</b></div><div class="kv"><span>扫描股票池</span><b>${r.data.pool} 只（主板/所选板块）</b></div><div class="kv"><span>候选 / 买入</span><b>${r.candidates.length} / ${r.bought.length}</b></div><div class="kv"><span>行情数据时间（腾讯快照）</span><b>${esc(r.data.as_of)}</b></div><div class="kv"><span>官方广度快照时间</span><b>${esc(r.data.breadth.as_of||'（旧记录，重启后刷新）')}</b></div>`:'<div class="empty">尚未运行</div>';
+}
+function accountTable(acc){
+  if(!acc) return '<div class="empty">账户不存在</div>';
+  let h=`<div class="stat-grid" style="grid-template-columns:repeat(3,1fr)"><div class="card stat"><div class="lab">总资产</div><div class="val">${fmt(acc.equity)}<small>元</small></div></div><div class="card stat"><div class="lab">可用资金</div><div class="val">${fmt(acc.cash)}<small>元</small></div></div><div class="card stat"><div class="lab">已平仓 / 已运行</div><div class="val">${acc.closed_trades}<small>笔 · ${acc.processed_dates.length} 天</small></div></div></div>`;
+  h+='<h3 style="margin-top:14px">当前持仓</h3>'; 
+  if(acc.positions.length){h+='<div class="table-wrap"><table><thead><tr><th>代码</th><th>股数</th><th>成本价</th><th>买入日</th><th>owner / 命中 stage</th></tr></thead><tbody>'+acc.positions.map(p=>`<tr><td class="code">${esc(p.code)}</td><td>${p.shares}</td><td>${fmt(p.entry_price)}</td><td>${p.entry_date}</td><td>${esc(p.owner_stage)} · ${p.stage_ids.map(esc).join(' + ')}</td></tr>`).join('')+'</tbody></table></div>'} else h+='<div class="empty" style="padding:16px">空仓</div>';
+  h+='<h3 style="margin-top:16px">成交记录 <span class="tiny">最近 80 条</span></h3>';
+  if(acc.trades.length){h+='<div class="table-wrap"><table><thead><tr><th>日期</th><th>方向</th><th>代码</th><th>价格</th><th>股数</th><th>费用</th><th>金额</th><th>owner</th></tr></thead><tbody>'+acc.trades.slice().reverse().map(t=>`<tr><td>${t.date}</td><td class="${t.side==='buy'?'red':'green'}">${t.side==='buy'?'买入':'卖出'}</td><td class="code">${t.code}</td><td>${fmt(t.price)}</td><td>${t.shares}</td><td>${fmt(t.fees)}</td><td>${fmt(t.total)}</td><td>${esc(t.stage_id)}</td></tr>`).join('')+'</tbody></table></div>'} else h+='<div class="empty" style="padding:16px">暂无成交</div>';
+  if(acc.notes&&acc.notes.length){h+='<h3 style="margin-top:16px">执行提示 <span class="tiny">不阻塞晋级</span></h3><div class="log">'+acc.notes.map(esc).join('\n')+'</div>'}
+  if(acc.errors&&acc.errors.length){h+='<h3 style="margin-top:16px">阻塞错误 <span class="tiny">会阻塞晋级</span></h3><div class="log" style="color:#ffadad">'+acc.errors.map(esc).join('\n')+'</div>'}
+  return h;
+}
+function renderSim(){
+  const accs=ST.accounts||{},m=accs.main||{};
+  $('simStats').innerHTML=`<div class="card stat"><div class="lab">主模拟账户</div><div class="val">${fmt(m.equity)}<small>元</small></div><div class="foot">多 stage 合并 · 权重分配 · 只模拟</div></div><div class="card stat"><div class="lab">验证小账本</div><div class="val">${(accs.validations||[]).length}<small>个</small></div><div class="foot">每个 stage 独立 100k · 独立考核</div></div><div class="card stat"><div class="lab">主账户今日买入</div><div class="val">${(ST.last_run&&ST.last_run.bought.length)||0}<small>只</small></div><div class="foot">同股只买一次</div></div><div class="card stat"><div class="lab">模拟/实盘隔离</div><div class="val">独立</div><div class="foot">v0.1 无实盘</div></div>`;
+  let tabs='<div class="tab '+(simTab==='main'?'on':'')+'" onclick="simTab=\'main\';renderSim()">主模拟账户（合并）</div>';
+  for(const a of (accs.validations||[])){const st=(ST.stages||[]).find(x=>x.stage_id===a.stage_id);tabs+=`<div class="tab ${simTab===a.stage_id?'on':''}" onclick="simTab='${a.stage_id}';renderSim()">${esc(st?st.name:a.stage_id)} · 验证</div>`}
+  $('simTabs').innerHTML=tabs;
+  if(simTab==='main') $('simAccount').innerHTML=accountTable(accs.main);
+  else {const a=(accs.validations||[]).find(x=>x.stage_id===simTab);$('simAccount').innerHTML=accountTable(a);}
+  $('simCandWrap').innerHTML=candidateTable();
+}
+function renderStages(){
+  const ds=ST.stages||[];if(!selStage&&ds.length)selStage=ds[0].stage_id;
+  $('stageList').innerHTML=ds.map(e=>`<div class="card stage-card ${selStage===e.stage_id?'on':''}" onclick="selStage='${e.stage_id}';renderStages()"><div class="top"><h4>${esc(e.name)}</h4><div>${statusTag(e.status)}</div></div><div class="meta">${scTag(e.scenario_list)}<span class="tag gray">${e.category==='short'?'短线':e.category==='long'?'长线':'中线'}</span><span class="tag gray">优先级 ${e.priority}</span></div><div class="tiny">验证：${e.validation_progress.trading_days}/60 天 · 平仓 ${e.validation_progress.closed_trades} 笔 · ${esc(e.stage_id)}</div></div>`).join('') || '<div class="empty">还没有 stage，点击右上角导入 v2 stage。</div>';
+  const e=ds.find(x=>x.stage_id===selStage);
+  if(!e){$('stageDetail').innerHTML='<div class="empty">选择一个 stage 查看详情</div>';return}
+  let d=`<h2>${esc(e.name)}</h2><div class="sid">stage_id: ${esc(e.stage_id)} · hash ${e.stage_hash.slice(0,12)}… · 原型示意</div><div class="meta">${statusTag(e.status)}${scTag(e.scenario_list)}<span class="tag gray">${esc(e.category)}</span></div>`;
+  d+=`<div class="rule"><div class="k">Scenario 前提（stage JSON scenarios）</div><code>${JSON.stringify(e.scenario_list)}</code></div>`;
+  d+=`<div class="rule"><div class="k">验证状态（全局侧车，不写 stage JSON）</div><code>${e.status==='validated'?'模拟验证通过':e.status==='manual_approved'?'人工特批：'+esc(e.manual_approval?.reason||''):'未验证 / 在验证'} · 前向 ${e.validation_progress.trading_days}/60 天 · 已平仓 ${e.validation_progress.closed_trades} 笔</code></div>`;
+  d+=`<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" onclick="promote('${e.stage_id}')" ${e.validation_progress.trading_days<60?'disabled':''}>提交晋级（${e.validation_progress.trading_days}/60 天）</button><button class="btn small" onclick="manualApprove('${e.stage_id}')">人工特批（记录）</button><button class="btn small" onclick="setPriority('${e.stage_id}')">设优先级</button><button class="btn small" onclick="setCategory('${e.stage_id}')">设分类</button><button class="btn small" style="border-color:#7a2a2a;color:#ff9b9b" onclick="deleteStage('${e.stage_id}')">删除 stage</button></div>`;
+  d+='<div class="rule"><div class="k">说明</div><code>点击左侧卡片查看规则；Sim 只用已验证或人工特批的 stage 才可实盘（未来）；v0.1 模拟可用全部 stage。</code></div>';
+  $('stageDetail').innerHTML=d;
+}
+async function manualApprove(id){const r=prompt('人工特批原因（必需；v0.1 只记录，不实盘）');if(!r)return;try{await api('manual_approve',id,r);toast('已记录人工特批');ST=await api('state');render()}catch(e){toast('失败：'+e.message,7000)}}
+async function promote(id){if(!confirm('按 60 交易日/指标门槛评估并提交晋级？只有全部达标才会成功。'))return;try{await api('promote_stage',id);toast('晋级成功：模拟验证通过');ST=await api('state');render()}catch(e){toast('晋级失败：'+e.message,9000)}}
+async function setPriority(id){const v=prompt('优先级（数字越小越优先；owner/排序用）','10');if(v===null)return;try{await api('set_priority',id,Number(v));toast('优先级已更新');ST=await api('state');render()}catch(e){toast('失败：'+e.message,7000)}}
+async function setCategory(id){const v=prompt('分类（short=短线 / mid=中线 / long=长线）','mid');if(!v)return;try{await api('set_category',id,v);toast('分类已更新');ST=await api('state');render()}catch(e){toast('失败：'+e.message,7000)}}
+let _deletePending=null;
+async function deleteStage(id){
+  if(_deletePending!==id){
+    _deletePending=id;
+    toast('再点一次“删除 stage”确认删除 '+id+'（10 秒内有效；会删 stage 文件、验证子账本、注册/特批记录；主账户历史成交保留；不可恢复）',10000);
+    clearTimeout(window._delTimer);
+    window._delTimer=setTimeout(()=>{if(_deletePending===id)_deletePending=null},10000);
+    return;
+  }
+  _deletePending=null;clearTimeout(window._delTimer);
+  try{await api('delete_stage',id);toast('已删除 stage：'+id,8000);selStage=null;ST=await api('state');render()}catch(e){toast('删除失败：'+e.message,12000)}
+}
+async function changeInitialCash(){const v=prompt('新的默认初始资金（仅新建主模拟/验证账户生效；已有账户不变）','100000');if(v===null)return;try{await api('set_initial_cash',Number(v));toast('默认初始资金已更新（仅新建账户）');ST=await api('state');render()}catch(e){toast('失败：'+e.message,7000)}}
+async function importStageFile(el){const f=el.files[0];el.value='';if(!f)return;try{const text=await f.text();let e;try{e=await api('import_stage_text',text,f.name)}catch(err){if(String(err.message).includes('已存在')&&confirm('同名 stage 已存在。覆盖后旧验证/人工特批会失效，需重新验证。要覆盖吗？')){e=await api('import_stage_text',text,f.name,true)}else throw err}toast('已导入 '+e.stage_id+'（未验证）');ST=await api('state');render()}catch(e){toast('导入失败：'+e.message,9000)}}
+function renderSettings(){
+  const s=ST.settings||{},acc=ST.accounts||{},m=acc.main||{};
+  $('setInitMain').textContent=fmt(s.initial_cash)+' 元';$('setInitVal').textContent=fmt(s.initial_cash)+' 元';
+  const boards=s.boards||['main'];
+  $('poolChoices').innerHTML=[['main','沪深主板'],['chinext','创业板'],['star','科创板']].map(([k,label])=>`<label class="check"><input type="checkbox" value="${k}" ${boards.includes(k)?'checked':''}>${label}</label>`).join('')+'<label class="check" style="opacity:.45"><input type="checkbox" disabled>北交所（v0.1 不自动纳入）</label>';
+  $('riskInfo').innerHTML='<div class="kv"><span>状态</span><b>候选 3（暴跌熔断 ≤−4.5% / 收复 MA40）为探索性/事后门槛候选 → 仅用于 v0.1 模拟，不称“已验证”</b></div><div class="kv"><span>验证基准</span><b>510300 代理 2014–2025，含 3‰ 等成本；收益 148.18% vs 买入持有 +100.41%；MDD −41.36% vs −45.45%；压力年 4/4 更优；29 笔/成本 25,991（G4 上限被事后改为 30,000）</b></div><div class="kv"><span>动作</span><b>按前一日收盘信号：防守时今日禁止新买 + 模拟中清空主动股票仓；恢复 normal 后才可再买</b></div><div class="kv"><span>作用范围</span><b>只作用于 v0.1 模拟账户；v0.1 无实盘、无真实订单</b></div><div class="notice">候选 1（成本≤10k 原门槛）与候选 2（G3 仅 1/4）未过；候选 3 的成本上限 30,000 是在看到候选 1/2 失败后为候选 3 设定的，属探索性事后选择，不能当作预注册验证通过。旧阶段 3 overlay 仍未采用；真实资金风控下个版本再上线。证据见 docs/stage5-risk-validation-plan.md / report.md/json。</div>';
+  $('logBox').textContent=(ST.logs||[]).join('\n')||'（暂无日志）';
+}
+async function savePool(){const bs=[...document.querySelectorAll('#poolChoices input:checked')].map(x=>x.value);if(!bs.length){toast('至少选一个板块');return}if(!confirm('保存股票池？改板块会使已有验证/人工特批失效，需要重新验证。继续？'))return;try{await api('set_pool',bs);toast('已保存股票池');ST=await api('state');render()}catch(e){toast('失败：'+e.message,7000)}}
+function renderMarket(){
+  const r=ST.last_run;if(!r){$('marketInfo').innerHTML='<div class="empty">尚无行情快照；运行模拟后显示上证/广度。</div>';return}
+  let h=`<div class="kv"><span>数据日期</span><b>${esc(r.date)}</b></div><div class="kv"><span>数据时间</span><b>${esc(r.data.as_of)}</b></div><div class="kv"><span>全市场覆盖</span><b>${r.data.quotes} 只</b></div><div class="kv"><span>上涨家数</span><b>${r.data.breadth.up_count}（阈值 ≥1800）</b></div><div class="kv"><span>跌停家数</span><b>${r.data.breadth.limit_down_count}（阈值 &lt;15）</b></div><div class="kv"><span>Scenario</span><b>${SC[r.scenario.state]||r.scenario.state}</b></div>`;
+  const ih=r.index_history||[]; if(ih.length>2){const vals=ih.map(x=>x.close);const mn=Math.min(...vals),mx=Math.max(...vals),W=760,H=150,pad=8;const pts=vals.map((v,i)=>`${pad+i*(W-2*pad)/(vals.length-1)},${pad+(mx-v)/(mx-mn||1)*(H-2*pad)}`).join(' ');h+=`<div style="margin-top:12px"><div class="tiny">上证指数最近 ${ih.length} 个交易日收盘（EOD 示意；仅供参考）</div><svg viewBox="0 0 ${W} ${H}" width="100%" height="150" style="background:#0a111a;border:1px solid #182536;border-radius:8px;margin-top:6px"><polyline fill="none" stroke="#6a8cff" stroke-width="1.8" points="${pts}"/></svg></div>`;}
+  $('marketInfo').innerHTML=h;
+}
+async function loadResearchRuns(){
+  const box=$('researchBox'); if(!box) return;
+  try{
+    const runs=await api('research_runs',20);
+    if(!runs.length){box.innerHTML='<div class="empty">尚无研究记录</div>';return}
+    box.innerHTML='<div class="table-wrap"><table><thead><tr><th>时间</th><th>stage</th><th>区间</th><th>天数</th><th>收益</th><th>最大回撤</th><th>成交</th><th>候选</th></tr></thead><tbody>'+runs.map(r=>`<tr><td class="tiny">${esc(r.ran_at||'')}</td><td>${esc(r.stage_id)}</td><td>${esc(r.start_date)}~${esc(r.end_date)}</td><td>${r.trading_days}</td><td class="${r.total_return>=0?'red':'green'}">${(r.total_return*100).toFixed(2)}%</td><td>${(r.max_drawdown*100).toFixed(2)}%</td><td>${r.trades}</td><td>${r.candidates}</td></tr>`).join('')+'</tbody></table></div><div class="footer-note">'+esc(runs[0].note||'')+'</div>';
+  }catch(e){box.innerHTML='<div class="empty">读取研究记录失败：'+esc(e.message)+'</div>'}
+}
+async function runResearch(){const sid=$('researchStage').value;if(!sid){toast('请先导入 stage');return}loading(true);try{const r=await api('run_research',sid,Number($('researchDays').value)||20);toast('研究回测完成：'+(r.total_return*100).toFixed(2)+'%');await loadResearchRuns()}catch(e){toast('回测失败：'+e.message,9000)}finally{loading(false)}}
+async function exitBubble(){if(!confirm('退出 Bubble？\n当前界面会关闭，正在运行的任务会停止；数据已保存。'))return;try{await api('shutdown')}catch(e){};document.body.innerHTML='<div style="padding:60px;color:#e6ecf5;background:#0a0f17;font-family:Microsoft YaHei;min-height:100vh"><h2>Bubble 已退出</h2><p>现在可以关闭此页面。</p></div>';setTimeout(()=>window.close(),300)}
+async function runLocalBacktest(){const sid=$('researchStage').value;if(!sid){toast('请先导入 stage');return}const s=$('btStart').value,e=$('btEnd').value;loading(true);$('localBtBox').innerHTML='<div class="empty">本地历史回测运行中…（取决于股票池/区间，可能需 1–2 分钟）</div>';try{const r=await api('run_local_backtest',sid,s,e);window.LAST_LOCAL_BT=r;let extra='';const eq=r.equity_curve||[];if(eq.length>1){const vals=eq.map(x=>x.equity),mn=Math.min(...vals),mx=Math.max(...vals),W=900,H=180,pad=10;const pts=vals.map((v,i)=>`${pad+i*(W-2*pad)/(vals.length-1)},${pad+(mx-v)/(mx-mn||1)*(H-2*pad)}`).join(' ');extra+=`<div class="tiny" style="margin-top:10px">权益曲线（${eq.length} 交易日）</div><svg viewBox="0 0 ${W} ${H}" width="100%" height="180" style="background:#0a111a;border:1px solid #182536;border-radius:8px;margin-top:4px"><polyline fill="none" stroke="#6a8cff" stroke-width="1.8" points="${pts}"/></svg>`}const tr=r.trade_records||[];if(tr.length){const cols=Object.keys(tr[0]).slice(0,10);extra+=`<div class="tiny" style="margin-top:10px">成交/交易记录（最近 ${tr.length} 条；完整在研究记录 JSON）</div><div class="table-wrap" style="max-height:260px"><table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${tr.slice(-100).reverse().map(row=>`<tr>${cols.map(c=>`<td>${esc(row[c]??'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}$('localBtBox').innerHTML=`<div class="kv"><span>区间</span><b>${esc(r.start_date)} ~ ${esc(r.end_date)}（${r.trading_days} 交易日）</b></div><div class="kv"><span>股票池 / Scenario 允许日</span><b>${r.universe_size} 只 / ${r.scenario_dates_allowed} 天</b></div><div class="kv"><span>收益 / 年化 / 最大回撤</span><b>${(r.total_return*100).toFixed(2)}% / ${(r.annualized_return*100).toFixed(2)}% / ${(r.max_drawdown*100).toFixed(2)}%</b></div><div class="kv"><span>候选 / 买入 / 完整平仓</span><b>${r.candidates} / ${r.trades} / ${r.closed_trades}</b></div><div class="kv"><span>胜率 / 盈亏比</span><b>${r.win_rate===null?'—':(r.win_rate*100).toFixed(1)+'%'} / ${r.trade_stats.profit_factor}</b></div><div class="footer-note">${esc(r.note)}</div><div style="margin-top:10px"><button class="btn" onclick="downloadLocalBacktestReport()">下载回测报告 HTML</button></div>${extra}`;toast('本地历史回测完成：'+(r.total_return*100).toFixed(2)+'%');await loadResearchRuns()}catch(e){$('localBtBox').innerHTML='<div class="empty">回测失败：'+esc(e.message)+'</div>';toast('回测失败：'+e.message,9000)}finally{loading(false)}}
+function downloadLocalBacktestReport(){const r=window.LAST_LOCAL_BT;if(!r){toast('请先运行本地历史回测');return}const eq=r.equity_curve||[],tr=r.trade_records||[];let svg='';if(eq.length>1){const vals=eq.map(x=>x.equity),mn=Math.min(...vals),mx=Math.max(...vals),W=900,H=200,pad=12;const pts=vals.map((v,i)=>`${pad+i*(W-2*pad)/(vals.length-1)},${pad+(mx-v)/(mx-mn||1)*(H-2*pad)}`).join(' ');svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="220" style="background:#f7f9fc;border:1px solid #dbe2ea;border-radius:8px"><polyline fill="none" stroke="#2b5cff" stroke-width="2" points="${pts}"/></svg>`}const cols=tr.length?Object.keys(tr[0]).slice(0,10):[];const yearly=(r.yearly||[]).map(y=>`<tr><td>${esc(y.year)}</td><td>${esc(y.start_date)}</td><td>${esc(y.end_date)}</td><td>${(y.return*100).toFixed(2)}%</td><td>${(y.max_drawdown*100).toFixed(2)}%</td><td>${y.trading_days}</td></tr>`).join('');const trades=tr.slice().reverse().map(row=>`<tr>${cols.map(c=>`<td>${esc(row[c]??'')}</td>`).join('')}</tr>`).join('');const html=`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Bubble 回测报告 ${esc(r.stage_id)}</title><style>body{font-family:"Microsoft YaHei",Arial,sans-serif;margin:32px;color:#1b2430}h1{font-size:24px}table{border-collapse:collapse;width:100%;font-size:12px;margin:10px 0 18px}th,td{border:1px solid #cfd8e3;padding:5px 7px;text-align:left}th{background:#edf2f8}.kv{display:flex;gap:10px;margin:5px 0}.kv span{color:#5c6b7d;min-width:140px}.note{color:#5c6b7d;font-size:12px;margin:12px 0}</style><h1>Bubble v0.1 策略回测报告</h1><div class="kv"><span>Stage</span><b>${esc(r.stage_id)}</b></div><div class="kv"><span>区间</span><b>${esc(r.start_date)} ~ ${esc(r.end_date)}（${r.trading_days} 交易日）</b></div><div class="kv"><span>股票池 / Scenario 允许日</span><b>${r.universe_size} 只 / ${r.scenario_dates_allowed} 天</b></div><div class="kv"><span>初始 / 期末权益</span><b>${fmt(r.initial_cash)} / ${fmt(r.final_equity)}</b></div><div class="kv"><span>收益 / 年化 / 最大回撤</span><b>${(r.total_return*100).toFixed(2)}% / ${(r.annualized_return*100).toFixed(2)}% / ${(r.max_drawdown*100).toFixed(2)}%</b></div><div class="kv"><span>Calmar / 胜率 / 盈亏比</span><b>${r.calmar===null?'—':Number(r.calmar).toFixed(2)} / ${r.win_rate===null?'—':(r.win_rate*100).toFixed(1)+'%'} / ${r.trade_stats.profit_factor}</b></div><div class="kv"><span>候选 / 买入 / 完整平仓</span><b>${r.candidates} / ${r.trades} / ${r.closed_trades}</b></div><div class="note">${esc(r.note)}</div><h2>权益曲线</h2>${svg}<h2>年度统计</h2><table><tr><th>年份</th><th>开始</th><th>结束</th><th>收益</th><th>最大回撤</th><th>交易日</th></tr>${yearly||'<tr><td colspan="6">—</td></tr>'}</table><h2>交易记录（${tr.length} 条）</h2><table><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${trades||'<tr><td colspan="10">—</td></tr>'}</table><p class="note">本报告仅用于研究，不构成收益承诺或投资建议；非前向验证证据，不改变 stage 验证状态；不回测实盘成交。</p></html>`;const blob=new Blob([html],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Bubble-回测报告-${r.stage_id}-${r.start_date}-${r.end_date}.html`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('回测报告 HTML 已下载')}
+async function runMultiBacktest(){const ids=[...$('multiStages').selectedOptions].map(o=>o.value);if(ids.length<2){toast('请选择至少 2 个 stage（按住 Ctrl 多选）');return}let weights=null;const wt=$('multiWeights').value.trim();if(wt){weights=wt.split(/[,，\s]+/).filter(Boolean).map(Number);if(weights.some(x=>!isFinite(x)||x<=0)){toast('权重必须是正数，如 1,1 或 0.6,0.4');return}}loading(true);$('multiBtBox').innerHTML='<div class="empty">多 stage 回测运行中…（2 个 stage 约为单 stage 的 2 倍；请耐心等待）</div>';try{const r=await api('run_local_backtest_multi',ids,$('btStart').value,$('btEnd').value,weights);window.LAST_MULTI_BT=r;let breakdown=r.stage_breakdown.map(x=>`<tr><td>${esc(x.stage_id)}</td><td>${(x.weight*100).toFixed(1)}%</td><td>${fmt(x.initial_cash)}</td><td>${fmt(x.final_equity)}</td><td class="${x.total_return>=0?'red':'green'}">${(x.total_return*100).toFixed(2)}%</td><td>${(x.max_drawdown*100).toFixed(2)}%</td><td>${x.buys}</td><td>${x.closed_trades}</td></tr>`).join('');let svg='';const eq=r.equity_curve||[];if(eq.length>1){const vals=eq.map(x=>x.equity),mn=Math.min(...vals),mx=Math.max(...vals),W=900,H=180,pad=10;const pts=vals.map((v,i)=>`${pad+i*(W-2*pad)/(vals.length-1)},${pad+(mx-v)/(mx-mn||1)*(H-2*pad)}`).join(' ');svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="180" style="background:#0a111a;border:1px solid #182536;border-radius:8px;margin-top:6px"><polyline fill="none" stroke="#6a8cff" stroke-width="1.8" points="${pts}"/></svg>`}$('multiBtBox').innerHTML=`<div class="kv"><span>组合区间</span><b>${esc(r.start_date)} ~ ${esc(r.end_date)}（${r.trading_days} 交易日）</b></div><div class="kv"><span>权重 / 股票池</span><b>${r.stage_ids.map((s,i)=>esc(s)+' '+(r.stage_breakdown[i].weight*100).toFixed(0)+'%').join(' + ')} / ${r.universe_size} 只</b></div><div class="kv"><span>组合收益 / 年化 / 最大回撤</span><b>${(r.total_return*100).toFixed(2)}% / ${(r.annualized_return*100).toFixed(2)}% / ${(r.max_drawdown*100).toFixed(2)}%</b></div><div class="kv"><span>Calmar / 胜率 / 候选 / 买入 / 平仓</span><b>${r.calmar===null?'—':Number(r.calmar).toFixed(2)} / ${r.win_rate===null?'—':(r.win_rate*100).toFixed(1)+'%'} / ${r.candidates} / ${r.trades} / ${r.closed_trades}</b></div><h3 style="margin-top:10px">各 stage 分仓</h3><div class="table-wrap"><table><thead><tr><th>stage</th><th>权重</th><th>初始</th><th>期末</th><th>收益</th><th>最大回撤</th><th>买入</th><th>平仓</th></tr></thead><tbody>${breakdown}</tbody></table></div><div class="tiny" style="margin-top:8px">组合权益曲线（${eq.length} 日）</div>${svg}<div class="footer-note">${esc(r.note)}</div><div style="margin-top:10px"><button class="btn" onclick="downloadMultiBacktestJson()">下载多 stage 回测 JSON</button></div>`;toast('多 stage 回测完成：'+(r.total_return*100).toFixed(2)+'%');await loadResearchRuns()}catch(e){$('multiBtBox').innerHTML='<div class="empty">回测失败：'+esc(e.message)+'</div>';toast('回测失败：'+e.message,9000)}finally{loading(false)}}
+function downloadMultiBacktestJson(){const r=window.LAST_MULTI_BT;if(!r){toast('请先运行多 stage 回测');return}const blob=new Blob([JSON.stringify(r,null,2)],{type:'application/json;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Bubble-多stage回测-${r.stage_ids.join('+')}-${r.start_date}-${r.end_date}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('多 stage 回测 JSON 已下载')}
+function ensureResearchSelect(){const s=$('researchStage');if(!s)return;const cur=s.value;const ds=ST.stages||[];s.innerHTML=ds.map(e=>`<option value="${e.stage_id}">${esc(e.name)}（${esc(e.stage_id)}）</option>`).join('');if(cur)s.value=cur;if(!s.value&&ds.length)s.value=ds[0].stage_id;const m=$('multiStages');if(m){const sel=[...m.selectedOptions].map(o=>o.value);m.innerHTML=ds.map(e=>`<option value="${e.stage_id}">${esc(e.name)}（${esc(e.stage_id)}）</option>`).join('');sel.forEach(v=>{const o=[...m.options].find(o=>o.value===v);if(o)o.selected=true});if(!sel.length){[...m.options].slice(0,2).forEach(o=>o.selected=true)}}}
+async function loadChart(){const box=$('chartBox');const sym=$('chartSymbol').value;box.innerHTML='<div class="empty">加载中…</div>';try{const r=await api('chart_data',sym,60);const bars=r.bars||[];if(!bars.length){box.innerHTML='<div class="empty">无数据</div>';return}const vals=bars.map(b=>b.close),mn=Math.min(...vals),mx=Math.max(...vals),W=900,H=190,pad=10;const pts=vals.map((v,i)=>`${pad+i*(W-2*pad)/(vals.length-1)},${pad+(mx-v)/(mx-mn||1)*(H-2*pad)}`).join(' ');const first=bars[0],last=bars[bars.length-1];box.innerHTML=`<div class="tiny">${esc(r.name)}（${esc(sym)}）· ${bars.length} 日 · ${esc(first.date)} ~ ${esc(last.date)} · 来源 ${esc(r.source)} · ${esc(r.note)}</div><svg viewBox="0 0 ${W} ${H}" width="100%" height="190" style="background:#0a111a;border:1px solid #182536;border-radius:8px;margin-top:6px"><polyline fill="none" stroke="#6a8cff" stroke-width="1.8" points="${pts}"/></svg><div class="kv"><span>最新收盘</span><b>${last.close.toFixed(3)}</b></div><div class="kv"><span>区间最高 / 最低</span><b>${mx.toFixed(3)} / ${mn.toFixed(3)}</b></div>`}catch(e){box.innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>'}}
+setTimeout(()=>{if(!ST) load()},150);
+setInterval(async()=>{if(!ST) return;try{const s=await api('state');ST=s;render()}catch(e){}},20000);
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "stage_id": "dual_line_trend_buy",
+  "name": "双线趋势买入法（10日线托举+5日线穿阳线实体）",
+  "description": "T日收盘确认：5日线在10日线上方且两线均向上；当日阳线最低价触碰10日线且收盘仍在10日线上方；5日线穿过阳线实体且(5日线-10日线) >= (收盘价-5日线)，避免头重脚轻。引擎固定T日收盘买入（对应尾盘买点），T+1起最高价触及 entry_price*1.03 止盈；收盘跌破10日线止损。用户未提供大盘前提，open_condition 用 1==1；用户选择不设日内保护线，close_condition 用极远占位价（实际不会触发）；用户未选持有期离场，未触止盈且未破10日线时可能继续持仓。仅为规则机器化，静态校验不代表策略有效或收益承诺。",
+  "open_condition": [
+    "1 == 1"
+  ],
+  "buy_condition": [
+    "ma(close,5) > ma(close,10)",
+    "ma(close,5) > shift(ma(close,5),1)",
+    "ma(close,10) > shift(ma(close,10),1)",
+    "close > open",
+    "(ma(close,5) > open) & (ma(close,5) < close)",
+    "(low <= ma(close,10)) & (close > ma(close,10))",
+    "(ma(close,5) - ma(close,10)) >= (close - ma(close,5))"
+  ],
+  "stop_loss": [
+    "close < ma(close,10)"
+  ],
+  "close_condition": {
+    "direction": "down",
+    "price": "entry_price * 0.01"
+  },
+  "take_profit": {
+    "direction": "up",
+    "price": "entry_price * 1.03"
+  },
+  "scenarios": [
+    "bull",
+    "oscillation"
+  ]
+}

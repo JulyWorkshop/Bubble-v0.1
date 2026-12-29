@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "stage_id": "ma_cross_volume",
+  "name": "示例：均线金叉放量（仅示例，非推荐）",
+  "description": "Stage v2 示例：上证指数收盘价站上其 20 日均线时，5 日均线位于 20 日均线上方且成交量放大（状态式，不要求当日刚上穿）。仅用于演示机器格式、安全表达式与校验流程，不是投资建议，不代表策略已验证有效或能获得收益。",
+  "open_condition": [
+    "market_close > ma(market_close,20)"
+  ],
+  "buy_condition": [
+    "ma(close,5) > ma(close,20)",
+    "volume > ma(volume,5) * 1.5"
+  ],
+  "stop_loss": [
+    "close < ma(close,20)"
+  ],
+  "close_condition": {
+    "direction": "down",
+    "price": "entry_price"
+  },
+  "take_profit": {
+    "direction": "up",
+    "price": "entry_price * 1.10"
+  },
+  "scenarios": [
+    "bull",
+    "oscillation"
+  ]
+}

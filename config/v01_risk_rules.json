@@ -1,0 +1,8 @@
+{
+  "name": "v01_crash_guard_4_5pct_ma40",
+  "short_ma": 20,
+  "long_ma": 120,
+  "crash_return": -0.045,
+  "recover_ma": 40,
+  "note": "v0.1 SIMULATION-ONLY EXPLORATORY crash guard candidate 3: defensive after a <= -4.5% index day; recover when index close > MA40. Candidate 1 (trend MA20/120) and candidate 2 (-6.5%/MA60) failed the original gates. Candidate 3 uses a POST-HOC cost cap (30,000) chosen after those failures; NOT a pre-registered validation pass; fails the original G4 (<=10,000). Only applied to simulation; not real-money validated. See docs/stage5-risk-validation-report.md."
+}

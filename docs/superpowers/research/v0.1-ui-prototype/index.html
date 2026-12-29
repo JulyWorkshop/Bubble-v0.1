@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Bubble V0.1 · 界面原型</title>
+<style>
+:root{
+  --bg:#0b0e14; --side:#0e1118; --panel:#151922; --panel2:#1b202b; --panel3:#202632;
+  --border:#252b38; --border2:#303847; --text:#e9edf5; --muted:#8d96a8; --muted2:#677083;
+  --red:#f05252; --red2:#ff7777; --green:#1fc77a; --green2:#4be3a0;
+  --blue:#4f74ff; --blue2:#7e97ff; --blue3:#a8b8ff;
+  --teal:#18b7a5; --gold:#f0a43c; --cash:#58c27d; --amber:#ffbd5c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;font-size:14px}
+a{color:inherit;text-decoration:none}
+.app{display:flex;min-height:100vh}
+/* ---------------- sidebar ---------------- */
+.sidebar{width:224px;background:linear-gradient(180deg,#10141c 0%,#0c0f15 100%);border-right:1px solid var(--border);padding:18px 12px 14px;display:flex;flex-direction:column;position:relative}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 18px}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#4f74ff,#8d6bff);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#fff;box-shadow:0 0 18px rgba(79,116,255,.35)}
+.brand b{display:block;font-size:17px;letter-spacing:.3px;line-height:1.15}
+.brand span{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.nav-label{color:var(--muted2);font-size:11px;letter-spacing:1px;margin:12px 9px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:8px;color:#a9b2c3;font-size:13.5px;margin:2px 0;cursor:pointer;position:relative;transition:.15s}
+.nav-item:hover{background:#161b25;color:#fff}
+.nav-item.active{background:linear-gradient(90deg,rgba(79,116,255,.22),rgba(79,116,255,.07));color:#fff}
+.nav-item.active::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:2px;background:linear-gradient(#5d7fff,#9a7bff)}
+.nav-item .ico{width:18px;height:18px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:#7f8aa0}
+.nav-item.active .ico{color:#93a8ff}
+.nav-item .ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav-tag{margin-left:auto;font-size:10px;border-radius:4px;padding:1px 5px;color:#9fb0ff;border:1px solid rgba(79,116,255,.35);background:rgba(79,116,255,.1)}
+.nav-tag.red{color:#ffadad;border-color:rgba(240,82,82,.35);background:rgba(240,82,82,.1)}
+.nav-tag.green{color:#83e6c2;border-color:rgba(31,199,122,.35);background:rgba(31,199,122,.09)}
+.sidebar-foot{margin-top:auto;border-top:1px solid var(--border);padding:14px 8px 0;color:var(--muted);font-size:11px;line-height:1.9}
+.sidebar-foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 8px rgba(31,199,122,.6)}
+.sidebar-foot .small{color:var(--muted2)}
+/* ---------------- topbar ---------------- */
+.main-area{flex:1;min-width:0}
+.topbar{height:58px;border-bottom:1px solid var(--border);background:rgba(12,15,22,.82);display:flex;align-items:center;padding:0 28px;gap:14px;position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+.crumb{color:var(--muted);font-size:12.5px;letter-spacing:.2px}
+.crumb b{color:#cdd5e3;font-weight:500}
+.top-spacer{flex:1}
+.top-chip{height:28px;padding:0 10px;border:1px solid var(--border2);border-radius:6px;display:flex;align-items:center;gap:6px;font-size:11.5px;color:#aab4c5;background:#121620}
+.top-chip .led{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 7px rgba(31,199,122,.6)}
+.top-chip.amber .led{background:var(--amber);box-shadow:0 0 7px rgba(255,189,92,.55)}
+.top-chip.bull .led{background:var(--red);box-shadow:0 0 7px rgba(240,82,82,.55)}
+.avatar{width:28px;height:28px;border-radius:50%;background:#243056;color:#cbd7ff;display:flex;align-items:center;justify-content:center;font-size:12px;border:1px solid #3d4b77}
+/* ---------------- layout ---------------- */
+.content{padding:22px 28px 32px;max-width:1540px;margin:0 auto}
+.page{display:none}
+.page.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:14px}
+.page-head h1{font-size:23px;margin:0;letter-spacing:.5px;font-weight:650}
+.page-head .sub{color:var(--muted);font-size:12.5px;margin-bottom:3px}
+.head-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{height:30px;border-radius:6px;border:1px solid var(--border2);background:#171c27;color:#c4cddd;padding:0 12px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:#45506a;color:#fff}
+.btn.primary{background:linear-gradient(135deg,#4f74ff,#6b7cff);border-color:#6e83ff;color:#fff;box-shadow:0 4px 14px rgba(79,116,255,.22)}
+.btn.danger{color:#ffb7b7;border-color:rgba(240,82,82,.4);background:rgba(240,82,82,.08)}
+.btn.small{height:25px;padding:0 9px;font-size:11px}
+.notice{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,189,92,.22);background:rgba(255,189,92,.055);color:#cbb58f;border-radius:7px;padding:9px 12px;font-size:12px;margin-bottom:14px}
+.notice .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);flex:none}
+.notice.blue{border-color:rgba(79,116,255,.22);background:rgba(79,116,255,.06);color:#aebbe0}
+.card{background:linear-gradient(180deg,#171c25 0%,#141821 100%);border:1px solid var(--border);border-radius:11px;box-shadow:0 10px 30px rgba(0,0,0,.16)}
+.card-head{display:flex;align-items:center;padding:15px 18px 0;gap:10px}
+.card-head h2{font-size:15px;margin:0;font-weight:600;letter-spacing:.2px}
+.card-head .hint{color:var(--muted);font-size:11.5px;margin-left:auto}
+.card-body{padding:14px 18px 18px}
+.grid{display:grid;gap:14px}
+/* ---------------- funds ---------------- */
+.funds-grid,.stage-layout,.two-col,.market-grid{display:grid}
+.funds-grid{grid-template-columns:minmax(0,1fr) 350px;align-items:start}
+.alloc-card .card-body{padding-top:8px}
+.alloc-body{display:flex;gap:26px;align-items:center;padding:6px 0 4px}
+.donut-wrap{width:322px;height:322px;flex:none;position:relative}
+.donut-wrap svg{width:100%;height:100%;display:block}
+.donut-center{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;pointer-events:none}
+.donut-center .num{font-size:25px;font-weight:700;letter-spacing:.2px;color:#f2f5fb}
+.donut-center .lbl{color:var(--muted);font-size:11.5px;margin-top:5px;letter-spacing:1px}
+.donut-center .mini{margin-top:9px;display:flex;gap:9px;justify-content:center;font-size:10.5px;color:#94a0b5}
+.dot-mini{width:5px;height:5px;border-radius:50%;display:inline-block;margin-right:3px}
+.legend{flex:1;min-width:0}
+.legend-head{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;padding-bottom:8px;border-bottom:1px solid var(--border);margin-bottom:5px}
+.legend-row{display:flex;align-items:center;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.055)}
+.legend-row:last-child{border-bottom:0}
+.sw{width:8px;height:8px;border-radius:2px;margin-right:8px;flex:none}
+.legend-name{font-size:13px;color:#dfe5ef}
+.legend-name .sub{color:var(--muted2);font-size:10.5px;margin-left:6px}
+.legend-pct{margin-left:auto;font-size:15px;font-variant-numeric:tabular-nums;color:#f0f3fa;font-weight:600}
+.sub-head{display:flex;align-items:center;gap:8px;margin:14px 0 9px}
+.sub-head h3{font-size:13px;margin:0;font-weight:600;color:#d7deeb}
+.sub-head .note{color:var(--muted2);font-size:11px;margin-left:auto}
+.sub-bar{display:flex;height:38px;border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,.07)}
+.seg{display:flex;flex-direction:column;justify-content:center;padding:0 10px;min-width:0;overflow:hidden;font-size:10.5px;color:#eef2ff;white-space:nowrap;border-right:2px solid #12161f}
+.seg:last-child{border-right:0}
+.seg b{font-size:11.5px;font-weight:600}
+.seg span{opacity:.78;font-size:9.5px;margin-top:1px}
+.sub-boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
+.sub-box{border-radius:6px;padding:8px 10px;min-height:52px;display:flex;flex-direction:column;justify-content:center;border:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden}
+.sub-box .nm{font-size:11px;color:#e8edf8;font-weight:500}
+.sub-box .pct{font-size:13px;font-weight:650;margin-top:2px;color:#fff}
+.sub-box .fill{position:absolute;inset:0;opacity:.26;z-index:-1;background:currentColor}
+.sub-box .tag{position:absolute;right:7px;top:7px;font-size:9px;color:#e8d9ad;border:1px solid rgba(255,189,92,.3);border-radius:4px;padding:0 4px;background:rgba(0,0,0,.18)}
+.alloc-empty{display:none;padding:26px 4px 8px;text-align:left}
+.empty-ring{width:250px;height:250px;border-radius:50%;border:22px solid #232a37;box-shadow:inset 0 0 0 1px #2d3544;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--muted)}
+.empty-ring b{font-size:22px;color:#9ba5b7;font-weight:600}
+.empty-ring span{font-size:11px;margin-top:5px}
+.empty-copy{max-width:560px;margin:0 auto;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8}
+body.empty-funds .alloc-rich{display:none}
+body.empty-funds .alloc-empty{display:block}
+.side-stack{display:flex;flex-direction:column;gap:14px}
+.acct-mini{padding:14px 16px 15px}
+.acct-mini .row{display:flex;align-items:center;gap:8px}
+.acct-mini .name{font-size:13px;font-weight:600}
+.acct-mini .broker{font-size:10.5px;color:var(--muted);margin-left:auto}
+.status{font-size:10px;padding:2px 6px;border-radius:4px;border:1px solid;line-height:1.2}
+.status.ok{color:#82e3bf;border-color:rgba(31,199,122,.35);background:rgba(31,199,122,.09)}
+.status.off{color:#b7c0d2;border-color:#3a4355;background:#1c222e}
+.kv{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.05);font-size:12px;color:var(--muted)}
+.kv:last-child{border-bottom:0}
+.kv b{color:#e8edf6;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.kv b.red{color:var(--red2)} .kv b.green{color:var(--green2)}
+.tiny{font-size:10.5px;color:var(--muted2);line-height:1.7}
+.divider{height:1px;background:var(--border);margin:11px 0}
+.manual{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#e7cf96;border:1px solid rgba(255,189,92,.28);background:rgba(255,189,92,.08);border-radius:4px;padding:1px 5px}
+.mode-chip{font-size:10px;border:1px solid var(--border2);border-radius:4px;padding:2px 6px;color:#a8b4c8;background:#121722}
+/* ---------------- tables ---------------- */
+.table-wrap{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#12161e}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{background:#1a202b;color:#95a0b3;text-align:left;font-weight:500;font-size:11px;padding:9px 12px;border-bottom:1px solid var(--border);white-space:nowrap;letter-spacing:.2px}
+td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.045);color:#d7deea;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#1a202c}
+.code{font-family:"Consolas","SF Mono",monospace;font-size:11.5px;color:#b9c8ff}
+.name{color:#e7edf8}
+.stage-cell b{font-weight:600;font-size:12px;color:#dce5ff;}
+.stage-cell .id{display:block;font-size:10px;color:var(--muted2);margin-top:2px;font-family:Consolas,monospace}
+.px{color:#ffb86b;font-weight:600}
+.cond{color:#a7b4d0;font-size:11px}
+.cond em{font-style:normal;color:#e8c88a}
+.tag{display:inline-block;font-size:10px;padding:2px 6px;border-radius:4px;line-height:1.3}
+.tag.blue{color:#a9baff;background:rgba(79,116,255,.12);border:1px solid rgba(79,116,255,.28)}
+.tag.gold{color:#e8d19a;background:rgba(240,164,60,.1);border:1px solid rgba(240,164,60,.28)}
+.tag.green{color:#8be5c6;background:rgba(31,199,122,.1);border:1px solid rgba(31,199,122,.25)}
+.tag.red{color:#ffb2b2;background:rgba(240,82,82,.1);border:1px solid rgba(240,82,82,.28)}
+.tag.gray{color:#aab4c7;background:#1c222e;border:1px solid #2c3544}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:2px 0 12px}
+.tab{padding:8px 12px 9px;font-size:12px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:hover{color:#dfe6f2}
+.tab.active{color:#a9baff;border-bottom-color:#6b83ff;font-weight:600}
+.table-foot{display:flex;align-items:center;justify-content:space-between;padding:10px 2px 0;color:var(--muted2);font-size:11px}
+.section-title{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;font-weight:600}
+.section-title .line{flex:1;height:1px;background:var(--border)}
+/* ---------------- stats ---------------- */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.stat{padding:14px 16px}
+.stat .lab{color:var(--muted);font-size:11px;margin-bottom:6px}
+.stat .val{font-size:20px;font-weight:650;letter-spacing:.2px;font-variant-numeric:tabular-nums}
+.stat .val small{font-size:11px;font-weight:400;color:var(--muted);margin-left:4px}
+.stat .foot{color:var(--muted2);font-size:10.5px;margin-top:4px}
+.red{color:var(--red2)!important}.green{color:var(--green2)!important}.blue{color:var(--blue2)!important}.muted{color:var(--muted)!important}
+/* ---------------- cards / stage ---------------- */
+.stage-layout{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:14px;align-items:start}
+.stage-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stage-card{padding:15px 15px 13px;cursor:pointer;position:relative;transition:.15s}
+.stage-card:hover{border-color:#3c4d78;transform:translateY(-1px)}
+.stage-card.sel{border-color:#526ce0;box-shadow:0 0 0 1px rgba(79,116,255,.25),0 10px 30px rgba(0,0,0,.16)}
+.stage-card .top{display:flex;align-items:center;gap:8px}
+.stage-card h3{margin:0;font-size:13.5px;font-weight:600;color:#eef2fb}
+.stage-card .desc{color:var(--muted);font-size:11px;line-height:1.7;min-height:36px;margin:8px 0 9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stage-card .meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.stage-card .cond-mini{display:flex;gap:5px;margin-top:10px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.06);color:var(--muted2);font-size:10px}
+.stage-card .cond-mini b{color:#b8c4da;font-weight:500}
+.detail{padding:16px 17px}
+.detail h2{margin:0 0 3px;font-size:16px}
+.detail .sid{color:var(--muted2);font-size:10.5px;font-family:Consolas,monospace;margin-bottom:10px}
+.detail .desc{font-size:11.5px;color:var(--muted);line-height:1.75;border-left:2px solid #33415f;padding-left:9px;margin:10px 0 13px}
+.rule{padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+.rule:last-child{border-bottom:0}
+.rule .k{font-size:10.5px;color:var(--muted);letter-spacing:.3px;margin-bottom:4px}
+.rule code{display:block;font-family:Consolas,"Microsoft YaHei",monospace;font-size:11px;color:#cdd8f2;background:#10141c;border:1px solid #222937;border-radius:5px;padding:5px 7px;margin-top:4px;white-space:pre-wrap;line-height:1.55}
+/* ---------------- research / market ---------------- */
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;align-items:start}
+.drop{border:1px dashed #3b4865;border-radius:9px;background:linear-gradient(180deg,rgba(79,116,255,.07),rgba(79,116,255,.02));padding:20px;text-align:center;margin-bottom:12px}
+.drop .big{font-size:15px;font-weight:600;color:#d8e1fa;margin-bottom:5px}
+.drop .small{font-size:11px;color:var(--muted);line-height:1.7}
+.form-row{display:flex;gap:10px;margin:9px 0;align-items:center}
+.form-row label{width:88px;color:var(--muted);font-size:11.5px;flex:none}
+.input{flex:1;height:32px;border:1px solid var(--border2);background:#10141c;border-radius:6px;color:#d8e0ef;padding:0 10px;font-size:12px;display:flex;align-items:center;justify-content:space-between}
+.input .arrow{color:var(--muted2);font-size:10px}
+.result-box{border:1px solid rgba(240,164,60,.24);background:rgba(240,164,60,.055);border-radius:8px;padding:12px 14px;font-size:11.5px;color:#c9bc9f;line-height:1.8;margin-top:12px}
+.market-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start}
+.mkt-list{display:flex;flex-direction:column}
+.mkt-row{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;align-items:center;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px}
+.mkt-row:last-child{border-bottom:0}
+.mkt-row .nm b{display:block;color:#e8edf7;font-size:12.5px;font-weight:600}
+.mkt-row .nm span{color:var(--muted2);font-size:10px;font-family:Consolas,monospace}
+.spark-wrap{padding:12px 15px 2px}
+.spark{width:100%;height:145px;display:block}
+.chart-foot{display:flex;justify-content:space-between;color:var(--muted2);font-size:10.5px;padding:0 16px 12px}
+/* ---------------- misc ---------------- */
+.simple-card{padding:15px 17px;margin-bottom:12px}
+.simple-card h3{font-size:13px;margin:0 0 8px;font-weight:600}
+.kv-row{display:flex;gap:10px;align-items:center;font-size:12px;color:#c3ccdb;padding:5px 0}
+.kv-row .v{margin-left:auto;color:#e8edf7}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.step{font-size:11px;padding:5px 8px;border-radius:5px;border:1px solid var(--border2);background:#121620;color:#aeb9cc}
+.step.on{border-color:rgba(79,116,255,.5);color:#bfcaff;background:rgba(79,116,255,.1)}
+.footnote{color:var(--muted2);font-size:10.5px;line-height:1.8;margin-top:10px}
+@media (max-width:1250px){.funds-grid,.stage-layout,.two-col,.market-grid{grid-template-columns:1fr}.side-stack{flex-direction:row}.side-stack>*{flex:1}.stat-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">B</div>
+      <div><b>Bubble</b><span>V0.1 测试版 · 原型</span></div>
+    </div>
+    <div class="nav-label">工作台</div>
+    <div class="nav-item active" data-nav="home" onclick="go('home')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>首页总览</div>
+    <div class="nav-item" data-nav="funds" onclick="go('funds')"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg></span>整体资金情况</div>
+    <div class="nav-item" data-nav="sim" onclick="go('sim')"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h4M7 12h7"/></svg></span>模拟账户<span class="nav-tag">隔离</span></div>
+    <div class="nav-item" data-nav="live" onclick="go('live')"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>实盘账户<span class="nav-tag red">太平洋</span></div>
+    <div class="nav-label">策略</div>
+    <div class="nav-item" data-nav="stage" onclick="go('stage')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span>Stage 仓库</div>
+    <div class="nav-item" data-nav="research" onclick="go('research')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>策略研究</div>
+    <div class="nav-item" data-nav="market" onclick="go('market')"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-4 3 2 5-6"/></svg></span>行情与图表</div>
+    <div class="nav-label">系统</div>
+    <div class="nav-item" data-nav="settings" onclick="go('settings')"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.9 3.3-1.3-.5a1.8 1.8 0 0 0-1.8.3l-.7.6-3.1-3.1.6-.7a1.8 1.8 0 0 0 .3-1.8L11.4 14l.6-1.9 3.3-1.9.5 1.3a1.8 1.8 0 0 0 1.6 1.1h.2l1.8 2.4z"/></svg></span>风控与设置</div>
+    <div class="nav-item" data-nav="help" onclick="go('help')"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.7 2.7 0 1 1 4.4 2.1c-.9.7-1.9 1.1-1.9 2.4M12 17h.01"/></svg></span>帮助 / 关于</div>
+    <div class="sidebar-foot">
+      <div><span class="dot"></span>自动任务 15:00 待命</div>
+      <div class="small">行情 EOD · 2026-12-22</div>
+      <div class="small">原型 r1 · 仅界面示意</div>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="crumb"><b id="crumb">首页总览</b> <span style="margin:0 6px;color:#4a5364">/</span> Bubble V0.1 测试版</div>
+      <div class="top-spacer"></div>
+      <div class="top-chip bull"><span class="led"></span>当前 Scenario：牛市</div>
+      <div class="top-chip"><span class="led"></span>调度器 15:00 待命</div>
+      <div class="top-chip amber"><span class="led"></span>盘后定价 15:05–15:30</div>
+      <div class="top-chip">数据 EOD · 2026-12-22</div>
+      <div class="avatar">B</div>
+    </header>
+
+    <main class="content">
+      <!-- ================= HOME ================= -->
+      <section class="page" id="page-home">
+        <div class="page-head"><h1>首页总览</h1><div class="sub">实盘与模拟盘完全隔离 · 数据与调度状态</div><div class="head-right"><span class="mode-chip">原型示意数据</span></div></div>
+        <div class="stat-grid">
+          <div class="card stat"><div class="lab">实盘总资产（太平洋）</div><div class="val">0.00<small>元 · 空仓</small></div><div class="foot">测试账号 7****0060 · 已连接</div></div>
+          <div class="card stat"><div class="lab">模拟账户总资产</div><div class="val">100,000.00<small>元</small></div><div class="foot">独立账本 · 不混入实盘</div></div>
+          <div class="card stat"><div class="lab">Stage 仓库</div><div class="val">3<small>个 stage</small></div><div class="foot">短线 1 · 中线 1 · 长线 1（示意）</div></div>
+          <div class="card stat"><div class="lab">下一自动任务</div><div class="val">15:00<small>今日</small></div><div class="foot">盘后定价买入 15:05–15:30</div></div>
+        </div>
+        <div class="card" style="padding:13px 16px;margin-bottom:14px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:13px;font-weight:600">当前 Scenario</span>
+            <span class="tag red">牛市</span>
+            <span class="tiny">数据时间 2026-12-22 15:00 · 原型示意</span>
+            <span class="tiny" style="margin-left:auto">阶段 2 旧 A/B/C/D 判定 · 无滞回</span>
+          </div>
+          <div class="steps">
+            <span class="step on">A ✓ 上证 3603.06 &gt; MA5 3590.20</span>
+            <span class="step on">B ✓ 上涨家数 2,350 ≥ 1800</span>
+            <span class="step on">C ✓ 跌停家数 8 &lt; 15</span>
+            <span class="step on">D ✓ 非“下跌后首次站上 MA5”</span>
+            <span class="step on">→ 牛市：仅启用 scenarios 含 bull 的 stage</span>
+          </div>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="card simple-card"><h3>今日工作清单</h3>
+              <div class="steps"><span class="step on">1 导入 stage</span><span class="step on">2 校验</span><span class="step on">3 回测</span><span class="step">4 15:00 自动运行</span><span class="step">5 盘后定价买入</span></div>
+              <div class="footnote">15:00 生成信号 → 使用当日收盘价计算 → 15:00–15:05 提交盘后定价买入单 → 15:05–15:30 按收盘价撮合；止盈/止损走条件单（方案待定）。</div>
+            </div>
+            <div class="card simple-card"><h3>实盘 / 模拟盘隔离</h3>
+              <div class="kv-row"><span>实盘账户</span><span class="v">太平洋网上交易1（7****0060）· 可用 0.00</span></div>
+              <div class="kv-row"><span>模拟账户</span><span class="v">Bubble 模拟账本 · 独立资金/持仓/成交</span></div>
+              <div class="kv-row"><span>账户数据</span><span class="v">互不相通；互不汇总；交易记录各自留存</span></div>
+            </div>
+          </div>
+          <div class="side-stack">
+            <div class="card acct-mini"><div class="row"><span class="name">实盘账户</span><span class="status ok">已连接</span><span class="broker">太平洋证券</span></div>
+              <div class="kv"><span>总资产</span><b>0.00</b></div><div class="kv"><span>可用金额</span><b>0.00</b></div><div class="kv"><span>持仓</span><b>0 只</b></div>
+              <div class="tiny" style="margin-top:8px">测试账号无资金；整体资金情况保持实盘口径，空态显示。</div>
+            </div>
+            <div class="card acct-mini"><div class="row"><span class="name">模拟账户</span><span class="status off">隔离账本</span><span class="broker">Bubble</span></div>
+              <div class="kv"><span>总资产</span><b>100,000.00</b></div><div class="kv"><span>今日开仓</span><b class="red">5 只</b></div><div class="kv"><span>自动运行</span><b>15:00</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FUNDS ================= -->
+      <section class="page active" id="page-funds">
+        <div class="page-head"><h1>整体资金情况</h1><div class="sub">实盘账户 · 永久投资组合 · 四块资产配置</div><div class="head-right"><button class="btn small" onclick="toggleEmpty()" id="emptyBtn">查看实盘空态</button><button class="btn small">刷新</button></div></div>
+        <div class="notice"><span class="dot"></span><span><b>原型示意：</b>当前环状图使用示例数值展示配色与排版；实际页面以实盘账户数据为准。实盘无数据时显示空态，<b>模拟账户数字不会混入本页</b>。</span></div>
+        <div class="funds-grid">
+          <div class="card alloc-card">
+            <div class="card-head"><h2>资产配置</h2><span class="hint">数据更新时间：2026-12-22 16:00 · 原型示意</span></div>
+            <div class="card-body">
+              <!-- rich preview -->
+              <div class="alloc-rich">
+                <div class="alloc-body">
+                  <div class="donut-wrap">
+                    <svg viewBox="0 0 320 320">
+                      <!-- outer ring: 4 blocks 25% each (circumference r=116 = 728.85; each 182.21; use 179 gap 3) -->
+                      <g transform="rotate(-90 160 160)" fill="none">
+                        <circle cx="160" cy="160" r="116" stroke="#263049" stroke-width="25"/>
+                        <circle cx="160" cy="160" r="116" stroke="#4f74ff" stroke-width="25" stroke-dasharray="179 1000" stroke-dashoffset="0"/>
+                        <circle cx="160" cy="160" r="116" stroke="#18b7a5" stroke-width="25" stroke-dasharray="179 1000" stroke-dashoffset="-182.21"/>
+                        <circle cx="160" cy="160" r="116" stroke="#f0a43c" stroke-width="25" stroke-dasharray="179 1000" stroke-dashoffset="-364.42"/>
+                        <circle cx="160" cy="160" r="116" stroke="#58c27d" stroke-width="25" stroke-dasharray="179 1000" stroke-dashoffset="-546.63"/>
+                      </g>
+                      <!-- inner ring: subsegments (r=94, C=590.62): 12.5%=73.83,7.5%=44.30,5%=29.53, etc -->
+                      <g transform="rotate(-90 160 160)" fill="none">
+                        <circle cx="160" cy="160" r="94" stroke="#30394e" stroke-width="13"/>
+                        <circle cx="160" cy="160" r="94" stroke="#8ea5ff" stroke-width="13" stroke-dasharray="71.5 1000" stroke-dashoffset="0"/>
+                        <circle cx="160" cy="160" r="94" stroke="#b4c2ff" stroke-width="13" stroke-dasharray="42.2 1000" stroke-dashoffset="-73.83"/>
+                        <circle cx="160" cy="160" r="94" stroke="#dfe5ff" stroke-width="13" stroke-dasharray="27.5 1000" stroke-dashoffset="-118.12"/>
+                        <circle cx="160" cy="160" r="94" stroke="#5ed9cb" stroke-width="13" stroke-dasharray="144.5 1000" stroke-dashoffset="-147.65"/>
+                        <circle cx="160" cy="160" r="94" stroke="#ffc76a" stroke-width="13" stroke-dasharray="144.5 1000" stroke-dashoffset="-295.31"/>
+                        <circle cx="160" cy="160" r="94" stroke="#9ae2b0" stroke-width="13" stroke-dasharray="144.5 1000" stroke-dashoffset="-442.97"/>
+                      </g>
+                    </svg>
+                    <div class="donut-center">
+                      <div class="num">100,000.00</div>
+                      <div class="lbl">总资产（示意）</div>
+                      <div class="mini"><span><i class="dot-mini" style="background:#4f74ff"></i>股票 25%</span><span><i class="dot-mini" style="background:#18b7a5"></i>债券 25%</span></div>
+                      <div class="mini"><span><i class="dot-mini" style="background:#f0a43c"></i>黄金 25%</span><span><i class="dot-mini" style="background:#58c27d"></i>现金 25%</span></div>
+                    </div>
+                  </div>
+                  <div class="legend">
+                    <div class="legend-head"><span>资产类别</span><span>配置比例</span></div>
+                    <div class="legend-row"><span class="sw" style="background:#4f74ff"></span><span class="legend-name">股票 <span class="sub">510880 · 510300 · 主动 5%</span></span><span class="legend-pct">25.00%</span></div>
+                    <div class="legend-row"><span class="sw" style="background:#18b7a5"></span><span class="legend-name">债券 <span class="sub">511010</span></span><span class="legend-pct">25.00%</span></div>
+                    <div class="legend-row"><span class="sw" style="background:#f0a43c"></span><span class="legend-name">黄金 <span class="sub">518880</span></span><span class="legend-pct">25.00%</span></div>
+                    <div class="legend-row"><span class="sw" style="background:#58c27d"></span><span class="legend-name">现金 <span class="sub">余额宝等场外现金</span></span><span class="legend-pct">25.00%</span></div>
+                  </div>
+                </div>
+                <div class="sub-head"><h3>细分仓位</h3><span class="note">同色系 = 同一大块；<span style="color:#e7cf96">✎</span> 为人工填写</span></div>
+                <div class="sub-bar">
+                  <div class="seg" style="background:#3348c9;flex:12.5"><b>510880</b><span>12.5%</span></div>
+                  <div class="seg" style="background:#4862e8;flex:7.5"><b>510300</b><span>7.5%</span></div>
+                  <div class="seg" style="background:#7588f4;flex:5"><b>主动股票</b><span>5%</span></div>
+                  <div class="seg" style="background:#138b82;flex:25"><b>511010</b><span>25%</span></div>
+                  <div class="seg" style="background:#c3802b;flex:25"><b>518880</b><span>25%</span></div>
+                  <div class="seg" style="background:#3b9c62;flex:25"><b>余额宝</b><span>25%</span></div>
+                </div>
+                <div class="sub-boxes">
+                  <div class="sub-box" style="background:linear-gradient(135deg,#1c2860,#131b3e);color:#a9b8ff"><span class="fill"></span><span class="nm">510880 红利ETF</span><span class="pct">12.50%</span></div>
+                  <div class="sub-box" style="background:linear-gradient(135deg,#1d2b5f,#151d3e);color:#b7c3ff"><span class="fill"></span><span class="nm">510300 沪深300ETF</span><span class="pct">7.50%</span></div>
+                  <div class="sub-box" style="background:linear-gradient(135deg,#202c57,#151d3c);color:#d2daff"><span class="fill"></span><span class="nm">主动股票（5%仓）</span><span class="pct">5.00%</span></div>
+                  <div class="sub-box" style="background:linear-gradient(135deg,#0c3b3b,#0c282c);color:#71d9cd"><span class="fill"></span><span class="nm">511010 国债ETF</span><span class="pct">25.00%</span></div>
+                  <div class="sub-box" style="background:linear-gradient(135deg,#45301a,#2b2113);color:#ffd08a"><span class="fill"></span><span class="nm">518880 黄金ETF</span><span class="pct">25.00%</span></div>
+                  <div class="sub-box" style="background:linear-gradient(135deg,#183b2b,#12281e);color:#9de3b6"><span class="tag">✎ 人工</span><span class="fill"></span><span class="nm">余额宝（现金）</span><span class="pct">25.00%</span></div>
+                </div>
+              </div>
+              <!-- empty state -->
+              <div class="alloc-empty">
+                <div class="empty-ring"><b>暂无资产数据</b><span>实盘账户未连接或无资金/持仓</span></div>
+                <div class="empty-copy">整体资金情况只展示<b>实盘账户</b>；当前太平洋测试账号可用资金为 0.00 且无持仓，因此环状图保持空态。<br>模拟账户资金与持仓在「模拟账户」中单独查看，<b>不会混入本页</b>。</div>
+              </div>
+            </div>
+          </div>
+          <div class="side-stack">
+            <div class="card acct-mini"><div class="row"><span class="name">实盘账户</span><span class="status ok">已连接</span><span class="broker">太平洋证券</span></div>
+              <div class="kv"><span>账户</span><b style="font-size:11.5px">网上交易1（7****0060）</b></div>
+              <div class="kv"><span>总资产</span><b>0.00</b></div><div class="kv"><span>可用金额</span><b>0.00</b></div><div class="kv"><span>持仓</span><b>0 只</b></div>
+              <div class="tiny" style="margin-top:6px">当前为测试账号；实盘资金/持仓为空。整体资金情况不显示模拟盘数字。</div>
+            </div>
+            <div class="card acct-mini"><div class="row"><span class="name">细分颜色规则</span><span class="tag blue">同色系</span></div>
+              <div class="kv"><span>股票</span><b style="color:#9eafff">蓝 / 靛蓝系</b></div>
+              <div class="kv"><span>债券</span><b style="color:#63d7ca">青 / 青绿系</b></div>
+              <div class="kv"><span>黄金</span><b style="color:#ffc16b">金 / 橙黄系</b></div>
+              <div class="kv"><span>现金</span><b style="color:#8de2ac">绿 / 墨绿系</b></div>
+              <div class="tiny" style="margin-top:6px">同一大块下的细分仓位使用相近颜色；每块独立颜色系，参考你给的资产配置样式。</div>
+            </div>
+            <div class="card acct-mini"><div class="row"><span class="name">数据口径</span><span class="tag gray">EOD</span></div>
+              <div class="kv"><span>行情更新时间</span><b>每日 16:00 后</b></div>
+              <div class="kv"><span>余额宝</span><b>人工填写</b></div>
+              <div class="kv"><span>其他 ETF / 股票</span><b>账户数据自动</b></div>
+              <div class="tiny" style="margin-top:6px">本页不使用实时行情；不展示 5% 主动股票以外的行情图表内容。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SIM ================= -->
+      <section class="page" id="page-sim">
+        <div class="page-head"><h1>模拟账户</h1><div class="sub">与实盘完全隔离 · 独立资金 · 独立持仓 · 独立交易记录</div><div class="head-right"><span class="mode-chip">原型示意数据</span><button class="btn small">刷新</button></div></div>
+        <div class="stat-grid">
+          <div class="card stat"><div class="lab">模拟总资产</div><div class="val">100,000.00<small>元</small></div><div class="foot">独立账本 · 不连接太平洋</div></div>
+          <div class="card stat"><div class="lab">可用资金</div><div class="val">32,860.00<small>元</small></div><div class="foot">盘后定价买入待成交：0</div></div>
+          <div class="card stat"><div class="lab">持仓市值</div><div class="val">67,140.00<small>元</small></div><div class="foot">5 只 · T+1 · 整手</div></div>
+          <div class="card stat"><div class="lab">今日盈亏</div><div class="val red">+1,280.00<small>元</small></div><div class="foot">+1.30% · 模拟</div></div>
+        </div>
+        <div class="card" style="padding:6px 14px 14px">
+          <div class="tabs"><div class="tab active">今日开仓</div><div class="tab">当前持仓</div><div class="tab">当日委托</div><div class="tab">当日成交</div><div class="tab">交易记录</div><div class="tab">资金流水</div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>股票代码</th><th>股票名称</th><th>命中 stage</th><th>命中数</th><th title="任一K线组合形态（阳包阴/孕线/身怀六甲）命中则+0.3，最高+0.3">K线组合</th><th>权重</th><th>止盈价</th><th>止损价</th></tr></thead>
+              <tbody>
+                <tr><td class="code">600000</td><td class="name">浦发银行</td><td class="stage-cell"><b>双线趋势买入法</b> <span class="tag gray">owner</span><span class="id">+ 20日高点突破</span></td><td>2</td><td>有</td><td class="px">2.30</td><td class="px">12.36</td><td class="cond">条件：收盘 &lt; MA10 <em>（11.82）</em></td></tr>
+                <tr><td class="code">002415</td><td class="name">海康威视</td><td class="stage-cell"><b>双线趋势买入法</b><span class="id">dual_line_trend_buy</span></td><td>1</td><td>—</td><td>1.00</td><td class="px">33.90</td><td class="cond">条件：收盘 &lt; MA10 <em>（32.55）</em></td></tr>
+                <tr><td class="code">600519</td><td class="name">贵州茅台</td><td class="stage-cell"><b>20日高点突破</b><span class="id">breakout_20</span></td><td>1</td><td>有</td><td>1.30</td><td class="px">1,530.00</td><td class="px">1,420.00<span class="cond"> · 固定价</span></td></tr>
+                <tr><td class="code">000333</td><td class="name">美的集团</td><td class="stage-cell"><b>均线金叉放量</b> <span class="tag gray">owner</span><span class="id">+ 双线趋势买入法</span></td><td>2</td><td>—</td><td>2.00</td><td class="px">82.50</td><td class="cond">条件：收盘 &lt; MA20 <em>（72.30）</em></td></tr>
+                <tr><td class="code">000858</td><td class="name">五粮液</td><td class="stage-cell"><b>20日高点突破</b><span class="id">breakout_20</span></td><td>1</td><td>有</td><td>1.30</td><td class="px">146.00</td><td class="px">135.70<span class="cond"> · 固定价</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-foot"><span><b>命中数</b> = 符合的不同 stage 数量；<b>K线组合</b> = 是否命中任一 K 线组合形态（阳包阴/孕线/身怀六甲），最高只加 +0.3；<b>权重</b> = 命中 stage 数 × 1.0 + K线组合命中 × 0.3；同股只买一次，排最前的 stage 为 owner，负责止盈/止损。</span><span>模拟账本 · 独立记录</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:14px">
+          <div class="card acct-mini"><div class="row"><span class="name">开盘/盘后执行计划</span><span class="tag gold">15:00</span></div>
+            <div class="kv"><span>15:00 自动生成信号</span><b>当日收盘数据</b></div>
+            <div class="kv"><span>买入</span><b>盘后定价买入 15:05–15:30</b></div>
+            <div class="kv"><span>止盈 / 止损</span><b>券商或同花顺条件单（待确认）</b></div>
+            <div class="kv"><span>未成交处理</span><b>撤单 / 次日重评</b></div>
+            <div class="tiny">盘后定价交易只有收盘价一个成交价；仅用于买入，符合你的口径。</div>
+          </div>
+          <div class="card acct-mini"><div class="row"><span class="name">模拟账户与实盘隔离</span><span class="tag green">独立</span></div>
+            <div class="kv"><span>模拟账本</span><b>Bubble · 100,000.00</b></div>
+            <div class="kv"><span>实盘账户</span><b>太平洋 7****0060 · 0.00</b></div>
+            <div class="kv"><span>交易记录</span><b>各自留存，不交叉</b></div>
+            <div class="tiny">模拟盘数字不进入“整体资金情况”；实盘为空时保持空态。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LIVE ================= -->
+      <section class="page" id="page-live">
+        <div class="page-head"><h1>实盘账户</h1><div class="sub">太平洋证券 · 与模拟账户完全隔离</div><div class="head-right"><span class="status ok">已连接</span><button class="btn small">刷新</button></div></div>
+        <div class="notice blue"><span class="dot" style="background:#7e97ff"></span><span>太平洋网上交易1（7****0060）已登录；当前可用 0.00 / 总资产 0.00，空仓。实盘订单与条件单功能在官方客户端“盘后定价委托”“条件单”菜单确认存在。</span></div>
+        <div class="stat-grid">
+          <div class="card stat"><div class="lab">总资产</div><div class="val">0.00<small>元</small></div><div class="foot">测试账号空仓</div></div>
+          <div class="card stat"><div class="lab">可用金额</div><div class="val">0.00<small>元</small></div><div class="foot">不可用融资/信用</div></div>
+          <div class="card stat"><div class="lab">持仓</div><div class="val">0<small>只</small></div><div class="foot">尚无实盘持仓</div></div>
+          <div class="card stat"><div class="lab">今日开仓</div><div class="val">0<small>只</small></div><div class="foot">太平洋条件单/盘后定价</div></div>
+        </div>
+        <div class="card" style="padding:6px 14px 14px">
+          <div class="tabs"><div class="tab active">今日开仓</div><div class="tab">当前持仓</div><div class="tab">当日委托</div><div class="tab">当日成交</div><div class="tab">交易记录</div><div class="tab">资金流水</div></div>
+          <div class="table-wrap"><table><thead><tr><th>股票代码</th><th>股票名称</th><th>命中 stage</th><th>命中数</th><th>K线组合</th><th>权重</th><th>止盈价</th><th>止损价</th></tr></thead><tbody>
+            <tr><td colspan="8" style="color:#8d96a8;text-align:center;padding:34px 12px">暂无实盘数据（太平洋测试账号 0.00 / 空仓）</td></tr>
+          </tbody></table></div>
+          <div class="table-foot"><span>实盘为空时保留空表；不会用模拟盘数据填充。</span><span>太平洋证券 · 实盘</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:14px">
+          <div class="card acct-mini"><div class="row"><span class="name">实盘执行</span><span class="tag red">真实资金</span></div>
+            <div class="kv"><span>买入</span><b>盘后定价买入 15:00→15:05–15:30 撮合</b></div>
+            <div class="kv"><span>止盈/止损</span><b>券商/同花顺条件单（待确认）</b></div>
+            <div class="kv"><span>安全</span><b>防重单 · 断网处理 · 急停 · 日志</b></div>
+            <div class="tiny">实盘与模拟盘隔离；下单前请确认账户与金额。当前测试账号资金为 0.00。</div>
+          </div>
+          <div class="card acct-mini"><div class="row"><span class="name">子菜单</span><span class="tag gray">同花顺式交互</span></div>
+            <div class="kv"><span>账户查询</span><b>资金 / 持仓 / 当日委托 / 成交</b></div>
+            <div class="kv"><span>交易记录</span><b>归入实盘账户内部细分</b></div>
+            <div class="kv"><span>客户端</span><b>太平洋网上交易 · 盘后定价委托</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= STAGE ================= -->
+      <section class="page" id="page-stage">
+        <div class="page-head"><h1>Stage 仓库</h1><div class="sub">短线 / 中线 / 长线为侧车分类，不改 stage JSON</div><div class="head-right"><span class="mode-chip">原型示意</span><button class="btn small" onclick="go('research')">＋ 添加 stage</button></div></div>
+        <div class="tabs"><div class="tab active">全部 3</div><div class="tab">短线 1</div><div class="tab">中线 1</div><div class="tab">长线 1</div></div>
+        <div class="stage-layout">
+          <div class="stage-grid">
+            <div class="card stage-card sel"><div class="top"><h3>双线趋势买入法</h3><span class="tag gold">中线</span></div><div class="desc">5 日线在 10 日线上方且两线向上；阳线最低触及 10 日线并收回上方；涨 3% 日内止盈。</div><div class="meta"><span class="tag blue">静态校验</span><span class="tag green">人工放行</span><span class="tag gold">Scenario：牛市</span></div><div class="cond-mini"><b>5 条</b> 买入条件 · <b>1 条</b> 止损 · <b>1.03×</b> 止盈</div></div>
+            <div class="card stage-card"><div class="top"><h3>均线金叉放量</h3><span class="tag blue">短线</span></div><div class="desc">上证指数站上 20 日线；5 日线在 20 日线上方且成交量放大；跌 3% 日内止盈。</div><div class="meta"><span class="tag blue">静态校验</span><span class="tag green">模拟验证通过</span><span class="tag gold">Scenario：牛市/震荡</span></div><div class="cond-mini"><b>2 条</b> 买入条件 · <b>1 条</b> 止损 · <b>1.10×</b> 止盈</div></div>
+            <div class="card stage-card"><div class="top"><h3>20日高点突破</h3><span class="tag green">长线</span></div><div class="desc">收盘突破前 20 日最高价且成交量高于 20 日均量；收盘跌破 5% 止损；+15% 止盈。</div><div class="meta"><span class="tag blue">静态校验</span><span class="tag gray">未验证</span><span class="tag gold">Scenario：牛市</span></div><div class="cond-mini"><b>2 条</b> 买入条件 · <b>1 条</b> 止损 · <b>1.15×</b> 止盈</div></div>
+            <div class="card stage-card" style="border-style:dashed;background:rgba(79,116,255,.035)"><div class="top"><h3 style="color:#a9b8e8">＋ 添加外部 stage</h3><span class="tag gray">导入</span></div><div class="desc">在「策略研究」中导入由 Skill 生成的 .stage.json；校验成功后自动出现在仓库。</div><div class="meta"><span class="tag gray">支持拖入</span><span class="tag gray">导入时不覆盖同名</span></div></div>
+          </div>
+          <div class="card detail">
+            <h2>双线趋势买入法</h2><div class="sid">stage_id: dual_line_trend_buy · 中线 · 原型示意</div>
+            <div class="desc">T 日收盘确认：5 日线在 10 日线上方且两线均向上；阳线最低触及 10 日线并收回；5 日线穿过阳线实体。仅机器规则，不代表策略有效。</div>
+            <div class="rule"><div class="k">scenarios · Scenario 前提</div><code>["bull"] · 仅牛市启用；震荡/熊市/数据不足不启用</code></div>
+            <div class="rule"><div class="k">open_condition · 开仓前提</div><code>1 == 1</code></div>
+            <div class="rule"><div class="k">buy_condition · 买入条件（全部满足）</div><code>ma(close,5) &gt; ma(close,10)
+ma(close,5) &gt; shift(ma(close,5),1)
+ma(close,10) &gt; shift(ma(close,10),1)
+close &gt; open
+(ma(close,5) &gt; open) &amp; (ma(close,5) &lt; close)
+(low &lt;= ma(close,10)) &amp; (close &gt; ma(close,10))
+(ma(close,5) - ma(close,10)) &gt;= (close - ma(close,5))</code></div>
+            <div class="rule"><div class="k">stop_loss · 止损（任一满足，收盘价）</div><code>close &lt; ma(close,10)</code></div>
+            <div class="rule"><div class="k">close_condition · 日内平仓</div><code>direction: down · price: entry_price * 0.01（远价占位）</code></div>
+            <div class="rule"><div class="k">take_profit · 止盈</div><code>direction: up · price: entry_price * 1.03</code></div>
+            <div class="footnote">分类（短线/中线/长线）来自仓库侧车元数据，不改变 stage JSON 的固定格式。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RESEARCH ================= -->
+      <section class="page" id="page-research">
+        <div class="page-head"><h1>策略研究</h1><div class="sub">添加外部 stage · 校验 · 回测 · 结果管理</div><div class="head-right"><span class="mode-chip">原型示意</span><button class="btn primary">＋ 添加 stage</button></div></div>
+        <div class="two-col">
+          <div>
+            <div class="drop"><div class="big">拖入 / 选择外部 stage 文件</div><div class="small">由 AI 用 bubble-stage-author Skill 生成（.stage.json）· 导入后自动校验并分类到短线/中线/长线<br>校验失败按 errors[].path 显示错误；同名 stage 提示是否覆盖</div></div>
+            <div class="card simple-card"><h3>回测设置</h3>
+              <div class="form-row"><label>Stage</label><div class="input"><span>双线趋势买入法（dual_line_trend_buy）</span><span class="arrow">▾</span></div></div>
+              <div class="form-row"><label>股票池</label><div class="input"><span>全市场 · 5368 只</span><span class="arrow">▾</span></div></div>
+              <div class="form-row"><label>区间</label><div class="input"><span>2010-01-04 → 2025-03-31</span></div></div>
+              <div class="form-row"><label>初始资金</label><div class="input"><span>100,000 元</span></div></div>
+              <div class="form-row" style="margin-top:12px"><label></label><button class="btn primary">开始回测</button><button class="btn">保存为研究记录</button><span class="tiny" style="margin-left:8px">示例仅用于样式；真实回测以 Stage4 引擎输出为准。</span></div>
+            </div>
+            <div class="result-box"><b>回测结果 · 示例（非推荐）</b><br>ma_cross_volume · 全市场 5368 只 / 3700 日 / 2010-01-04~2025-03-31<br>期末权益 1,565.90 · 总收益 -98.43% · 最大回撤 98.43% · 费用占比 77.1%（示例规则+成本主导，非引擎错误）</div>
+          </div>
+          <div>
+            <div class="card simple-card"><h3>回测相关功能（都在这里）</h3>
+              <div class="kv-row"><span>添加 / 导入 stage</span><span class="v">Skill 生成的 .stage.json</span></div>
+              <div class="kv-row"><span>导入校验</span><span class="v">schema / DSL / errors[].path</span></div>
+              <div class="kv-row"><span>股票池</span><span class="v">全市场 5368 只 / 指定代码子集</span></div>
+              <div class="kv-row"><span>区间 / 资金</span><span class="v">2010-01-04~2025-03-31 / 100,000</span></div>
+              <div class="kv-row"><span>回测输出</span><span class="v">summary / 交易 / 候选 / 持仓 / 报告</span></div>
+              <div class="kv-row"><span>研究记录</span><span class="v">保留每次回测结果与参数</span></div>
+              <div class="footnote">策略研究只负责研究/回测，不直接下单；回测结果不会自动进入模拟盘或实盘。</div>
+            </div>
+            <div class="card simple-card"><h3>最近导入</h3>
+              <div class="kv-row"><span>dual_line_trend_buy.stage.json</span><span class="v" style="color:#8be5c6">校验通过</span></div>
+              <div class="kv-row"><span>ma_cross_volume.stage.json</span><span class="v" style="color:#8be5c6">校验通过</span></div>
+              <div class="kv-row"><span>breakout_20.stage.json</span><span class="v" style="color:#8be5c6">校验通过</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MARKET ================= -->
+      <section class="page" id="page-market">
+        <div class="page-head"><h1>行情与图表</h1><div class="sub">每日 16:00 后 EOD · 仅指数 / ETF 等 · 不含 5% 主动股票与余额宝等场外现金</div><div class="head-right"><span class="mode-chip">原型示意数据</span></div></div>
+        <div class="notice"><span class="dot"></span><span>数据更新：每日 16:00 后（EOD）；本页不做实时行情。资产范围按你的口径收窄，不显示 5% 主动股票和余额宝。</span></div>
+        <div class="market-grid">
+          <div class="card">
+            <div class="card-head"><h2>指数 / ETF 收盘</h2><span class="hint">数据时间 2026-12-22 16:00 · 原型示意</span></div>
+            <div class="mkt-list">
+              <div class="mkt-row"><div class="nm"><b>上证指数</b><span>sh000001</span></div><div>3,603.06</div><div class="red">+0.27%</div><div class="muted">成交 6,442 亿</div></div>
+              <div class="mkt-row"><div class="nm"><b>沪深300</b><span>sh000300</span></div><div>4,650.00</div><div class="red">+0.31%</div><div class="muted">示意</div></div>
+              <div class="mkt-row"><div class="nm"><b>510300 沪深300ETF</b><span>sh510300</span></div><div>4.732</div><div class="red">+0.32%</div><div class="muted">股票</div></div>
+              <div class="mkt-row"><div class="nm"><b>510880 红利ETF</b><span>sh510880</span></div><div>3.184</div><div class="green">-0.12%</div><div class="muted">股票</div></div>
+              <div class="mkt-row"><div class="nm"><b>511010 国债ETF</b><span>sh511010</span></div><div>135.82</div><div class="red">+0.03%</div><div class="muted">债券</div></div>
+              <div class="mkt-row"><div class="nm"><b>518880 黄金ETF</b><span>sh518880</span></div><div>7.860</div><div class="red">+0.46%</div><div class="muted">黄金</div></div>
+            </div>
+            <div class="footnote" style="padding:0 15px 14px">仅展示指数 / ETF 等资产；余额宝等场外现金不进入行情图表。</div>
+          </div>
+          <div class="side-stack">
+            <div class="card"><div class="card-head"><h2>上证指数 · 近 60 日</h2><span class="hint">EOD</span></div>
+              <div class="spark-wrap"><svg class="spark" viewBox="0 0 320 140" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f74ff" stop-opacity=".32"/><stop offset="1" stop-color="#4f74ff" stop-opacity="0"/></linearGradient></defs><path d="M0 110 L20 103 L40 108 L60 95 L80 99 L100 88 L120 92 L140 78 L160 85 L180 72 L200 77 L220 65 L240 70 L260 56 L280 62 L300 48 L320 52 L320 140 L0 140 Z" fill="url(#g)"/><polyline points="0,110 20,103 40,108 60,95 80,99 100,88 120,92 140,78 160,85 180,72 200,77 220,65 240,70 260,56 280,62 300,48 320,52" fill="none" stroke="#6e8cff" stroke-width="2"/></svg></div>
+              <div class="chart-foot"><span>示意曲线 · EOD</span><span>2026-12-22</span></div>
+            </div>
+            <div class="card acct-mini"><div class="row"><span class="name">数据规则</span><span class="tag blue">16:00 后</span></div>
+              <div class="kv"><span>指数</span><b>上证 / 沪深300</b></div>
+              <div class="kv"><span>ETF</span><b>510300 / 510880 / 511010 / 518880</b></div>
+              <div class="kv"><span>排除</span><b>5% 主动股票 · 余额宝等场外现金</b></div>
+              <div class="tiny">本页只用于“知道个大概”，不做实时，也不作为盘中交易信号。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SETTINGS ================= -->
+      <section class="page" id="page-settings">
+        <div class="page-head"><h1>风控与设置</h1><div class="sub">数据源 · 券商 · 调度 · 实盘安全 · 日志</div><div class="head-right"><span class="mode-chip">原型示意</span></div></div>
+        <div class="two-col">
+          <div>
+            <div class="card simple-card"><h3>实盘自动交易安全</h3>
+              <div class="kv-row"><span>重复下单防护</span><span class="v" style="color:#8be5c6">开启 · 幂等键 / 当日去重</span></div>
+              <div class="kv-row"><span>断网 / 异常处理</span><span class="v" style="color:#8be5c6">开启 · 重试 + 失败告警</span></div>
+              <div class="kv-row"><span>急停</span><span class="v" style="color:#ffb7b7">醒目按钮 · 停止自动任务/撤条件单</span></div>
+              <div class="kv-row"><span>日志</span><span class="v">委托 / 成交 / 异常 / 人工操作全记录</span></div>
+              <div class="footnote">v0.1 按实盘标准执行；模拟盘与实盘操作日志分开。</div>
+            </div>
+            <div class="card simple-card"><h3>券商与通道</h3>
+              <div class="kv-row"><span>实盘</span><span class="v">太平洋证券 · 网上交易1（7****0060）</span></div>
+              <div class="kv-row"><span>客户端</span><span class="v">太平洋网上交易 · 盘后定价委托 / 条件单</span></div>
+              <div class="kv-row"><span>模拟</span><span class="v">Bubble 模拟账本（独立）</span></div>
+              <div class="kv-row"><span>买入方式</span><span class="v">盘后定价买入 15:05–15:30</span></div>
+            </div>
+            <div class="card simple-card"><h3>账户可交易资格池</h3>
+              <div class="steps"><span class="step on">沪深主板 ✓ 已选（默认）</span><span class="step">创业板</span><span class="step">科创板</span><span class="step">北交所</span></div>
+              <div class="kv-row"><span>ST / *ST / 退市整理</span><span class="v">正常保留（不默认剔除）</span></div>
+              <div class="kv-row"><span>新股</span><span class="v">正常保留</span></div>
+              <div class="footnote">由用户勾选要做的板块；不预查券商权限，下单后由券商按账户权限校验/拒单；模拟盘与晋级验证同一资格池；研究回测可另选全市场口径。</div>
+            </div>
+          </div>
+          <div>
+            <div class="card simple-card"><h3>数据与调度</h3>
+              <div class="kv-row"><span>行情</span><span class="v">每日 16:00 后 EOD（指数/ETF）</span></div>
+              <div class="kv-row"><span>自动运行</span><span class="v">每日 15:00 · exe 内置调度</span></div>
+              <div class="kv-row"><span>盘后定价</span><span class="v">15:05–15:30（沪深 A 股/ETF）</span></div>
+              <div class="kv-row"><span>目标</span><span class="v">15:00–15:05 提交收盘定价单</span></div>
+              <div class="footnote">北交所盘后固定价格条款施行时间另行通知；北交所股票暂不纳入自动盘后定价。</div>
+            </div>
+            <div class="card simple-card"><h3>当前账户状态</h3>
+              <div class="kv-row"><span>实盘</span><span class="v">已连接 · 0.00 · 空仓</span></div>
+              <div class="kv-row"><span>模拟</span><span class="v">独立运行 · 100,000.00</span></div>
+              <div class="kv-row"><span>实盘/模拟隔离</span><span class="v" style="color:#8be5c6">开启</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HELP ================= -->
+      <section class="page" id="page-help">
+        <div class="page-head"><h1>帮助 / 关于</h1><div class="sub">Bubble V0.1 测试版 · 界面原型</div></div>
+        <div class="two-col">
+          <div><div class="card simple-card"><h3>原型说明</h3><div class="tiny" style="font-size:12px;line-height:2">本页面是 **v0.1 界面原型**，用于确认布局、配色、模块和交互逻辑；图中数字和行情为**示意数据**，不代表真实账户或回测结果。<br>模块范围：首页总览、整体资金情况、模拟账户、实盘账户、Stage 仓库、策略研究、行情与图表、风控与设置、帮助/关于。<br>不做：自选与板块、每日复盘、个人财报、薄界面、资讯/社区/Level-2 等。</div></div></div>
+          <div><div class="card simple-card"><h3>风险声明</h3><div class="tiny" style="font-size:12px;line-height:2">历史回测和示例不代表收益承诺；实盘交易有风险，Program 仅按规则执行，损失由用户自行承担。盘后定价买入不保证成交；条件单方案另行确认。</div></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script>
+const names={home:'首页总览',funds:'整体资金情况',sim:'模拟账户',live:'实盘账户',stage:'Stage 仓库',research:'策略研究',market:'行情与图表',settings:'风控与设置',help:'帮助 / 关于'};
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const p=document.getElementById('page-'+id); if(p) p.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.nav===id));
+  document.getElementById('crumb').textContent=names[id]||id;
+  window.scrollTo(0,0);
+}
+function toggleEmpty(){
+  document.body.classList.toggle('empty-funds');
+  document.getElementById('emptyBtn').textContent=document.body.classList.contains('empty-funds')?'返回示意数据':'查看实盘空态';
+}
+const q=new URLSearchParams(location.search);
+if(q.get('page')) go(q.get('page'));
+if(q.get('state')==='empty') document.body.classList.add('empty-funds');
+</script>
+</body>
+</html>

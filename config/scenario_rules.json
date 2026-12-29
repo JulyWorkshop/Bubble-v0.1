@@ -1,0 +1,6 @@
+{
+  "index_ma_window": 5,
+  "breadth_up_threshold": 1800,
+  "limit_down_threshold": 15,
+  "false_reversal_lookback_days": 5
+}

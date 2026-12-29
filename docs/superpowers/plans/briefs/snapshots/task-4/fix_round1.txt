@@ -1,0 +1,40 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\July Workshop\.workbuddy\binaries\python\versions\3.13.12\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\July Workshop\Desktop\Target\Bubble V0.1
+collecting ... collected 32 items
+
+tests/test_engine.py::test_result_and_trade_fields_are_fixed PASSED      [  3%]
+tests/test_engine.py::test_missing_signal_column_raises PASSED           [  6%]
+tests/test_engine.py::test_invalid_signal_value_raises PASSED            [  9%]
+tests/test_engine.py::test_no_signal_events_produce_no_trade PASSED      [ 12%]
+tests/test_engine.py::test_next_open_entry_executes_at_next_trading_day_open PASSED [ 15%]
+tests/test_engine.py::test_tail_close_entry_executes_at_signal_day_close PASSED [ 18%]
+tests/test_engine.py::test_tail_close_falls_back_to_next_open_when_depends_on_close PASSED [ 21%]
+tests/test_engine.py::test_tail_close_requires_explicit_signal_depends_on_close PASSED [ 25%]
+tests/test_engine.py::test_tail_close_ignores_stage_attr_and_df_attrs_without_explicit_arg PASSED [ 28%]
+tests/test_engine.py::test_non_bool_signal_depends_on_close_raises PASSED [ 31%]
+tests/test_engine.py::test_next_open_exit_executes_at_next_trading_day_open PASSED [ 34%]
+tests/test_engine.py::test_tail_close_exit_executes_at_signal_day_close PASSED [ 37%]
+tests/test_engine.py::test_limit_up_open_does_not_buy PASSED             [ 40%]
+tests/test_engine.py::test_limit_down_open_does_not_sell PASSED          [ 43%]
+tests/test_engine.py::test_tail_close_limit_up_does_not_buy PASSED       [ 46%]
+tests/test_engine.py::test_tail_close_limit_down_does_not_sell PASSED    [ 50%]
+tests/test_engine.py::test_first_row_tail_close_buy_raises_when_prev_missing PASSED [ 53%]
+tests/test_engine.py::test_first_row_tail_close_sell_without_holdings_does_not_raise PASSED [ 56%]
+tests/test_engine.py::test_upstream_prev_close_qfq_enables_first_row_tail_close PASSED [ 59%]
+tests/test_engine.py::test_suspension_open_does_not_trade PASSED         [ 62%]
+tests/test_engine.py::test_reserved_limit_thresholds PASSED              [ 65%]
+tests/test_engine.py::test_board_column_selects_st_threshold PASSED      [ 68%]
+tests/test_engine.py::test_limit_threshold_override PASSED               [ 71%]
+tests/test_engine.py::test_dirty_price_raises_instead_of_silent_nan PASSED [ 75%]
+tests/test_engine.py::test_buy_uses_100_share_lots PASSED                [ 78%]
+tests/test_engine.py::test_t_plus_1_blocks_same_day_sell PASSED          [ 81%]
+tests/test_engine.py::test_t_plus_1_allows_next_day_sell PASSED          [ 84%]
+tests/test_engine.py::test_equity_curve_drawdown_and_final_amount PASSED [ 87%]
+tests/test_engine.py::test_missing_qfq_columns_raise PASSED              [ 90%]
+tests/test_engine.py::test_run_backtest_does_not_mutate_input PASSED     [ 93%]
+tests/test_engine.py::test_cost_hook_is_applied_without_builtin_costs PASSED [ 96%]
+tests/test_engine.py::test_cost_hook_cannot_mutate_canonical_trade_dict PASSED [100%]
+
+============================= 32 passed in 0.70s ==============================

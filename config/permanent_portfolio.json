@@ -1,0 +1,24 @@
+{
+  "total_targets": {
+    "510880": 0.125,
+    "510300": 0.075,
+    "511010": 0.25,
+    "518880": 0.25,
+    "cash": 0.25,
+    "active": 0.05
+  },
+  "core_share": 0.95,
+  "band_low": 0.15,
+  "band_high": 0.35,
+  "max_wait_months": 12,
+  "monthly_total": 5000.0,
+  "cash_fallback_annual_yield": 0.015,
+  "index_code": "sh000001",
+  "etf_codes": [
+    "510880",
+    "510300",
+    "511010",
+    "518880"
+  ],
+  "initial_capital": 0.0
+}

@@ -1,0 +1,9 @@
+pandas
+numpy
+requests
+
+# Optional: native desktop window when running from source (packaged exe uses Edge browser window instead)
+pywebview
+
+# Build the portable exe
+pyinstaller

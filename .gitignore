@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Build / packaging output
+build/
+dist/v01/
+dist/Bubble-v0.1/
+*.spec
+
+# Local data / accounts / secrets (never commit)
+data/
+stock data/
+BubbleData/
+output/
+*.log
+.env
+.venv/
+venv/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Superpowers/bmad local state
+_bmad/
+_bmad-output/
+.workbuddy/
+
+# Temp
+tmp*/
+*.tmp

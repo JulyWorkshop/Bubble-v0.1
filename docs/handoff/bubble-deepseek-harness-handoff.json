@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-21T16:10:00+08:00",
+  "project": "Bubble V0.1",
+  "workspace": "C:/Users/July Workshop/Desktop/Target/Bubble V0.1",
+  "language": "zh-CN",
+  "handoff_from": "WorkBuddy (superpowers-guided-coding 流程)",
+  "handoff_to": "DeepSeek Harness（或任意能读写本地文件的编程 Agent）",
+  "how_to_use": "把本 JSON 文件作为附件发给新会话，并粘贴 user_prompt_to_paste 里的那段话。新 Agent 必须先读 key_paths 里的设计文档/台账/运行手册，再开始工作。",
+  "user_prompt_to_paste": "请阅读附件 bubble-deepseek-harness-handoff.json，并按其中 workspace 路径进入项目继续开发。先复述你对现状、约束和待办的理解，再按 workflow_rules 走：下一步是阶段 3（风控 + 仓位管理），先做设计并等我批准，设计批准前不要写产品代码。",
+  "user_preferences": {
+    "communication": "简体中文；先给结论；按编号/表格结构化回复；给出明确推荐而不是中立罗列；不要堆术语，必要时用大白话解释",
+    "decision_style": "重要口径由用户拍板；实现细节由 Agent 给默认建议并在设计文档写清，用户可改",
+    "hard_gates": [
+      "设计未获用户明确『设计批准』前，不写产品代码、不装依赖、不建项目",
+      "每个阶段遵循 superpowers 流程：头脑风暴→设计文档→用户批准→实施计划(含台账)→逐任务实现+独立审查+修复循环→最终全分支审查+修复波→完成前验证→收尾",
+      "工作区不是 git 仓库：不做 git init/commit/push，除非用户明确要求；版本记录写 ledger",
+      "所有文件只允许写在 workspace 内；不要动 workspace 之外的 C:/Users/July Workshop/Desktop/Target/AAA Investor 等资料（只读参考可以）",
+      "不删除 .workbuddy 目录与用户资料（stock data/ 5368 个 CSV、AAA Investor 等）"
+    ]
+  },
+  "current_status": {
+    "phase_completed": "阶段 2：模拟盘 + 双层状态机（已完成实现、审查、收尾=保留现状）",
+    "five_phase_roadmap": [
+      "阶段 1：闭环验证（数据层/广度表/信号求值/引擎止盈止损/组合回测/归类/pipeline CLI）— 已完成",
+      "阶段 2：模拟盘 + 双层状态机（逐日增量账本/三账本隔离/晋级评估/Scenario+Stage 状态机/5 日离线回放）— 已完成",
+      "阶段 3：风控 + 仓位管理（下一步，未开始）",
+      "阶段 4：构思自动化(AI 填公式) + 每日复盘 + 个人财报 + 指南针联动 + 薄界面",
+      "阶段 5：完整同花顺式 GUI + exe 打包 + Linux 部署 + 实盘接入"
+    ],
+    "tests": {
+      "command": "python -m pytest -q -W error tests",
+      "last_verified": "2026-12-21 16:00 +08:00",
+      "result": "902 passed",
+      "note": "既有 556 项阶段 1 测试的断言一个都不能改；受保护 6 模块不得改"
+    },
+    "real_run_state": {
+      "data_paper_created": false,
+      "breadth_online_exists": false,
+      "real_online_smoke_done": false,
+      "unattended_5_day_run_done": false,
+      "workbuddy_automation_created": false
+    },
+    "closing_choice": "用户选择『保留现状』：不 git init、不打包、不删文件"
+  },
+  "key_paths": {
+    "design_docs_dir": "docs/superpowers/specs/",
+    "design_phase1": "docs/superpowers/specs/2026-12-20-bubble-阶段1-闭环验证-design.md",
+    "design_phase2": "docs/superpowers/specs/2026-12-21-bubble-阶段2-模拟盘与双层状态机-design.md",
+    "plans_dir": "docs/superpowers/plans/",
+    "plan_phase2": "docs/superpowers/plans/2026-12-21-bubble-阶段2-模拟盘与双层状态机.md",
+    "ledger_phase2": "docs/superpowers/plans/2026-12-21-bubble-阶段2-模拟盘与双层状态机-ledger.md",
+    "phase2_briefs_and_reports": "docs/superpowers/plans/phase2-briefs/",
+    "runbook_phase2": "docs/stage2-runbook.md",
+    "formula_standard": "docs/stage-formula-standard.md",
+    "tail_strategy_doc": "docs/stages/尾盘绝技.md",
+    "tail_strategy_json": "stages/尾盘绝技.json",
+    "tail_signal_spec": "stages/尾盘绝技.signal.json",
+    "memory_daily": ".workbuddy/memory/2026-12-21.md",
+    "memory_long_term": ".workbuddy/memory/MEMORY.md",
+    "code_dir": "bubble/",
+    "config_dir": "config/",
+    "tests_dir": "tests/",
+    "derived_data": "data/derived/breadth.csv（2010-01-04 ~ 2025-03-31，3700 行；2010 起本地 5368 CSV 派生）",
+    "cache_dir": "data/cache/"
+  },
+  "environment": {
+    "os": "Windows（bash 工具为 Git Bash 风格：/c/... 路径）",
+    "python": "3.13.14",
+    "packages_installed": ["pandas 3.1.2", "numpy 2.5.5", "pytest", "baostock 0.9.4", "akshare 1.17.94"],
+    "not_python_package": "Tushare 在 WorkBuddy 里是 MCP 连接器（Python 代码不能直接调用）；Tushare MCP 工具 trade_cal/daily/adj_factor/index_daily/fund_daily 实测可用",
+    "pytest_note": "沙箱环境下若 pytest 临时目录写入被拦，可把 TEMP/TMP/TMPDIR 指到 workspace 内 .pytest_tmp_* 目录再跑",
+    "network_notes": [
+      "baostock 可用（已实测 sh600000/sz300059/sh600031/sh600112 等）",
+      "akshare 依赖东财 push2his.eastmoney.com，当前会 RemoteDisconnected（断连），只能作兜底，不能作为每日无人值守唯一来源",
+      "baostock 登录/登出会向 stdout 打印 login success!/logout success!（库行为）",
+      "baostock 停牌日 volume 返回空串已由 bubble/sources.py::_fill_blank_volume 修成 0.0；baostock volume 单位股、akshare 单位手（差 100 倍），单次回测只走单一来源"
+    ]
+  },
+  "architecture_summary": {
+    "stage1_modules": {
+      "bubble/data.py": "UNIFIED_COLUMNS 与 validate_coverage（受保护，不改）",
+      "bubble/adjust.py": "build_qfq_prices 前复权派生（受保护，不改）",
+      "bubble/stage.py": "stage 七字段契约、TIMINGS=('尾盘','次日开盘')（受保护，不改）",
+      "bubble/formula.py": "Formula/公式校验/口径默认/防未来函数/依赖白名单（受保护，不改）",
+      "bubble/cost.py": "DEFAULT_PARAMS 成本上限：佣金 3‰ 最低 5 元双向、印花税 0.5‰ 卖出、过户费 0.01‰ 双向、滑点 0.1% 双向（受保护，不改）",
+      "bubble/main.py": "旧 CLI（受保护，不改）",
+      "bubble/breadth.py": "从本地 stock data/ 构建历史广度表 data/derived/breadth.csv；load_breadth",
+      "bubble/sources.py": "fetch_daily：baostock 主 + akshare 备 + CSV 缓存（归一化/覆盖校验/缓存）",
+      "bubble/signal.py": "SignalSpec、受限 AST 表达式 evaluate_expression、evaluate_signals、required_lookback、ALLOWED_COLUMNS(9 列，不含 total)",
+      "bubble/engine.py": "run_backtest：整手/T+1/涨跌停/停牌/盘中止盈止损/离场 latch；LIMIT_THRESHOLDS（main 0.097, ST 0.05, 创业板 0.20, 科创板 0.20）",
+      "bubble/portfolio.py": "多标的权重组合回测+定期再平衡（独立模块，未并入 CLI）",
+      "bubble/classify.py": "短线/中线/长线归类（已平仓交易中位持仓交易日）",
+      "bubble/report.py": "报告导出（含 9 个可选 meta 字段）",
+      "bubble/pipeline.py": "阶段 1 单标的回测 CLI（取数→信号→回测→归类→报告）"
+    },
+    "stage2_modules": {
+      "bubble/scenario.py": "ScenarioConfig + evaluate_scenario_frame：A/B/C/D → bull/oscillation/bear/insufficient（无滞回，只用≤当日数据，无未来函数）",
+      "bubble/patterns.py": "detect_patterns：阳包阴 bullish_engulfing / 孕线 harami / 身怀六甲 harami_cross + bonus_score；仅记录不决策（默认权重 0）",
+      "bubble/breadth_online.py": "append_breadth_row（幂等、只许日期递增、原子写）/ load_combined_breadth（历史+在线合并，重叠报错）/ CLI `python -m bubble.breadth_online add`",
+      "bubble/promotion.py": "PromotionConfig + summarize_performance + evaluate_promotion：年化/最大回撤/年化÷回撤/基准年化/年化超额/胜率/盈亏比等；6 项 checks",
+      "bubble/paper.py": "纯函数 step_paper_day（开盘撮合→场景判定→条件求值→盘中止盈止损→盯市→生成次日委托→事件）+ 账本 IO/CLI：init/run/status/promote/ack-error；约 3600 行"
+    },
+    "config": {
+      "config/scenario_rules.json": {"index_ma_window": 5, "breadth_up_threshold": 1800, "limit_down_threshold": 15, "false_reversal_lookback_days": 5},
+      "config/state_machine.json": {"bull": "stages/尾盘绝技.signal.json", "oscillation": null, "bear": null, "insufficient": null},
+      "config/promotion.json": {"min_trading_days": 60, "min_closed_trades": 5, "max_drawdown": 0.15, "min_annual_over_drawdown": 1.0, "min_total_return": 0.0}
+    },
+    "runtime_paths": {
+      "paper_books": "data/paper/{unvalidated,validated,pending_live}/<book_id>/ 内含 book.json state.json equity.csv trades.csv orders.csv events.jsonl（每日运行创建；当前不存在）",
+      "breadth_online": "data/derived/breadth_online.csv（Tushare 回填/每日追加；当前不存在）"
+    }
+  },
+  "binding_conventions": {
+    "market_scope": "只做 A 股与中国大陆市场；均线/价格默认前复权；只考虑日线+收盘口径（不做分时、不做秒级）",
+    "signal_contract": "signal 列 1=买/0=卖；signal_depends_on_close 必填显式 bool；entry_timing/exit_timing 只能是 尾盘 或 次日开盘；信号依赖当日收盘价时尾盘必须回退次日开盘",
+    "cost_and_matching": "成本 DEFAULT_PARAMS 不可调低；整手 100 股；T+1（买入当日不可卖）；停牌(volume<=0/NaN)不成交；涨跌停不成交；未成交委托当日作废不顺延；纸面账本买入按『含买入成本后现金不为负』的最大整手；盘中止损优先于止盈，触发被跌停/停牌拦截则当日不再试止盈；离场后 latch 防立即回买",
+    "protected_modules_do_not_modify": ["bubble/data.py", "bubble/adjust.py", "bubble/stage.py", "bubble/formula.py", "bubble/cost.py", "bubble/main.py"],
+    "tests": "既有 556 项阶段 1 断言一个都不能改；新能力用可选扩展；测试默认离线（fake/monkeypatch），不得在单测里联网；跑 `python -m pytest -q -W error tests`（警告当错误）",
+    "files": "UTF-8；stock data/*.csv 为 GB18030（已有回退）；运行产物不写进真实 data/paper 的测试用 tmp_path",
+    "anti_goals": [
+      "数据缺失时静默把 NaN 当 False/0",
+      "用未来数据（当日收盘算出的信号当日成交）",
+      "把加分项形态默认计入买入决策或声称其 2026 年仍有效",
+      "未验证与已验证/待实盘账本共用文件或自动晋级",
+      "空仓/场景切换时强制卖出（风控强制卖出留阶段 3）",
+      "为了跑通而调低成本、删减尾盘绝技 11 条开仓前提或改既有断言"
+    ]
+  },
+  "design_decisions_confirmed_by_user": {
+    "scenario_short_term_states": {
+      "note": "曾大鹏尾盘绝技教材与用户整理稿均无牛/熊/震荡量化定义；按用户指示以尾盘绝技开仓前提定义短线状态；长线投资看 PE，不套用短线牛熊",
+      "A": "上证指数(sh000001 或 formula.calibration.index_code)收盘价 > MA5",
+      "B": "15:00 收盘口径全市场上涨家数 >= 1800（含 ST、剔除停牌；不采用放宽值 1700）",
+      "C": "15:00 收盘口径全市场自然跌停家数 < 15（排除 ST；创业板/科创板 20%、主板 10%）",
+      "D": "非『一轮下跌后第一次收盘站上 MA5』：量化=当日 close>MA5 且此前连续 K=5 个交易日收盘均在 MA5 下方 → 当天 D=False（防假反转）；次日继续站上则 D=True；再跌回再站上又 D=False；K=config.false_reversal_lookback_days 可调",
+      "bull": "A ∧ B ∧ C ∧ D（唯一允许挂尾盘绝技的状态）",
+      "oscillation": "只满足 A、B 两条 = A ∧ B ∧ ¬C（D 不参与震荡判定）",
+      "bear": "除牛市与震荡市以外的所有情况（含 A∧B∧C 但 D 不成立的那天）",
+      "insufficient": "预热回看不足 → 按空仓处理并记事件；与『当日数据缺失』不同（后者硬失败）",
+      "hysteresis": "不设滞回：当日满足即生效、当日不满足即失效（严格执行尾盘绝技开仓前提）",
+      "breadth_time": "A 股已全面盘后交易且本地日线无 14:50 数据 → 回测与模拟盘统一按收盘价；原教材『尾盘 14:50 判断能见度』延后到 15:00 收盘判断；stages/尾盘绝技.json 教材原文保留不动"
+    },
+    "stage_mapping": {
+      "per_book": "每账本独立 stage_map（book.json），config/state_machine.json 只是新账本初始化模板",
+      "default": "仅 bull 挂 stages/尾盘绝技.signal.json，oscillation/bear/insufficient 全为 null（空仓）",
+      "strict_entry": "严格执行尾盘绝技 11 条 entry 表达式（前 3 条是 A/B/C 市场前提，其余 8 条个股买入条件），不删减不简化；init_book 校验 --spec 与 stage_map['bull'] 一致",
+      "empty_position": "空仓/场景切换不产生卖单，只禁止新开仓；已有持仓只由建仓时登记的 owner_spec（交易方法）的 exit/stop_loss/take_profit_condition 管理；风控强制降仓/清仓留阶段 3"
+    },
+    "paper_trading": {
+      "engine": "逐日增量纯函数 step_paper_day（无 IO/时钟/网络）；账本真实持仓是唯一事实来源；不用 evaluate_signals 内部状态机当委托依据；用 signal.evaluate_expression 逐条件求值；布尔表达式引用列在尾部窗口 NaN 或预热不足 → ValueError 硬失败",
+      "schedule": "最终成品希望 exe 自动开始；开发阶段怎么方便怎么来 → 采用 WorkBuddy 定时自动化 + Tushare MCP 算当日并回填广度落 CSV + 纯 Python CLI 跑账本；AI 只搬数据，不做交易判断；阶段 5 打包 exe 时替换触发壳",
+      "idempotency": "同交易日重复 run 为 noop 且文件字节不变；漏跑自动按交易日补跑（单次上限 10 天，超出报错）；新账本首次 run 只跑目标日；显式 date 倒退在取数前拒绝；date=None 回落到最新共同交易日时 summary target_covered=False + stderr 告警；显式 date 超覆盖硬失败",
+      "hard_failure": "取数/覆盖/广度/step 失败 → 返回 2、不写 CSV/不推进 last_run_date、向 events.jsonl 追加恰好一条 type=error 事件（锁冲突/前置拒绝除外）；用 python -m bubble.paper ack-error 追加 error_ack 解除『未处理错误』；status 与 promote 都按未处理 error 拦截",
+      "ledger_files": "book.json / state.json / equity.csv(date,cash,market_value,equity,index_close,scenario,stage) / trades.csv(date,side,price,shares,cost,reason) / orders.csv(order_date,exec_date,side,shares,status,reason) / events.jsonl",
+      "guards": [
+        "qfq_anchor：book.json 记录上次运行日 close_qfq；下次 run 比对同日期新 qfq 价，相对偏差 >1e-6 视为疑似除权除息导致基准变动 → 硬失败需人工处理",
+        "启动一致性自检：equity.csv 行数==trading_days 且末行 date==last_run_date，否则『账本不一致（可能上次写入中断），需人工核对』",
+        ".lock 排他锁文件（O_CREAT|O_EXCL）：run/promote/ack-error 期间持有；强杀会残留，需确认后手动删除；status 只读不加锁"
+      ]
+    },
+    "promotion": {
+      "source": "参照用户提供《邢不行量化_class2-class9_整理稿.py》class7 评价指标：年化收益、最大回撤、年化÷|最大回撤|（>1 值得进一步探索）、相对大盘年化超额、胜率、日收益标准差",
+      "criteria_all_required": [
+        "trading_days >= 60 个交易日（约 3 个月），期间无漏跑",
+        "至少 5 笔完整平仓交易（FIFO 一买一卖算 1 笔）",
+        "区间总收益 > 0",
+        "年化收益 > 同期上证指数年化（excess_annual > 0）",
+        "最大回撤 <= 15%",
+        "年化收益 ÷ 最大回撤 >= 1（无回撤且总收益>0 视为通过）",
+        "无未处理错误事件（最后一个 error_ack 之后无 error 事件）",
+        "必须显式 `python -m bubble.paper promote --book <id> --to validated|pending_live --confirm`，绝不自动晋级"
+      ],
+      "transitions": "unvalidated→validated→pending_live；每次晋级都重跑全套指标+错误闸门；晋级=复制快照到目标 status 目录+在原账本 book.json 写 promoted_at 冻结（不可重复晋级/不可再 run）；pending_live 不运行；find_book 多命中时优先唯一未冻结活跃账本",
+      "metrics_formula": "calendar_days=(last-first).days+1；annual=(1+total)**(365/calendar_days)-1（1+total<=0 → -1.0）；基准同上用 index_close 首末；max_drawdown=abs(min(equity/expanding_max-1)) 记起止日；FIFO 平仓成本按股数比例分摊；胜率/盈亏比/平均每笔/最大单笔亏损仅展示不设门槛"
+    }
+  },
+  "commands_cheatsheet": {
+    "run_all_tests": "python -m pytest -q -W error tests",
+    "stage1_backtest": "python -m bubble.pipeline sh600031 --signal-spec stages/尾盘绝技.signal.json --start 20240101 --end 20250331",
+    "breadth_append_one_day": "python -m bubble.breadth_online add --date 20261221 --up-count 2500 --limit-down-count 3 --total 5400",
+    "paper_init": "python -m bubble.paper init --book b1 --code sh600031 --spec stages/尾盘绝技.signal.json",
+    "paper_run": "python -m bubble.paper run --book b1 [--date YYYYMMDD] [--refresh]",
+    "paper_status": "python -m bubble.paper status --book b1",
+    "paper_promote_validated": "python -m bubble.paper promote --book b1 --to validated --confirm",
+    "paper_promote_pending_live": "python -m bubble.paper promote --book b1 --to pending_live --confirm",
+    "paper_ack_error": "python -m bubble.paper ack-error --book b1"
+  },
+  "pending_reminders": [
+    {
+      "id": "REMINDER-D-VERIFY",
+      "priority": "high",
+      "title": "回测上证指数验证条件 D 是否成立（用户明确要求记住）",
+      "detail": "条件 D = 非『一轮下跌后第一次收盘站上 MA5』（量化：此前连续 K=5 交易日收盘在 MA5 下方、当日第一次收盘站上 → 当天不算牛市）。这是用户约定口径，尚未验证。需要：用上证指数历史数据对比加 D / 不加 D 下，『下跌后首次站上 MA5』事件后次日/5 日/20 日收益、胜率、最大回撤，以及对尾盘绝技信号/模拟盘成交的影响，再决定保留、调整 K 或删除。不得把 D 说成已被验证。"
+    },
+    {
+      "id": "REMINDER-BREADTH-BACKFILL",
+      "priority": "high",
+      "title": "首次真实运行前回填历史广度",
+      "detail": "data/derived/breadth.csv 止于 2025-03-31；paper.run 取 ext_start=目标日-120 自然日并校验指数每一天都有广度行，故首次冒烟需从 2025-04-01 回填（或至少覆盖目标日前约 80 个交易日，不是 30 天）。方法见 docs/stage2-runbook.md §2：Tushare MCP trade_cal 枚举交易日 + daily(trade_date) 算 up_count(count pct_chg>0)/total(vol>0) + daily_basic(trade_date, limit_status) 取 limit_status in (5,6) 作为跌停家数（此 5/6 语义按 Tushare 文档口径、尚未联网核验，首次回填前须对照字段说明或拿 1 个已知涨跌停交易日校验）；逐日 `python -m bubble.breadth_online add ...`。若 daily_basic 权限不足，如实报告，不要编数据。"
+    },
+    {
+      "id": "REMINDER-REAL-SMOKE",
+      "priority": "medium",
+      "title": "真实联网冒烟未执行",
+      "detail": "回填足够广度后：`python -m bubble.paper init --book smoke --code sh600031 --spec stages/尾盘绝技.signal.json` 然后 `run --book smoke --refresh`，检查 data/paper/unvalidated/smoke/ 产物；另需核对 baostock 停牌日价格完整性、连续两日 qfq 基准是否一致、amplitude_target(7,1.5) 真实尾部不报 NaN、Tushare limit_status 语义。"
+    },
+    {
+      "id": "REMINDER-SCHEDULE",
+      "priority": "medium",
+      "title": "WorkBuddy 定时自动化与连续 5 日无人值守挂机尚未执行",
+      "detail": "runbook §4 有自包含提示词模板（交易日 18:30 触发，先 Tushare 取数算广度 add，再 bubble.paper run --refresh，AI 不改参数/不做交易判断）。创建 WorkBuddy 自动化（automation_update）或 Windows 任务计划程序由用户决定；『连续 5 个交易日无人值守』需日历时间验收（离线 5 日回放已在 tests/test_paper_replay.py 通过）。"
+    },
+    {
+      "id": "REMINDER-LIVE-SMOKE-TUSHARE",
+      "priority": "low",
+      "title": "Tushare MCP 在其它 harness 中可能不可用",
+      "detail": "Tushare 在当前环境是 WorkBuddy 的 MCP 连接器；若新 harness 没有它，广度回填/每日增量可用 Tushare 官方 HTTP API（需用户 token）或 baostock 逐只遍历 5368 只（慢，仅兜底）；akshare 东财当前会断连。"
+    }
+  ],
+  "next_phase_stage3": {
+    "name": "阶段 3：风控 + 仓位管理（『不破产』的底线）",
+    "status": "未开始；用户要求下一步按 superpowers 流程先做设计并获批，设计前不写代码",
+    "scope_from_five_phase_roadmap": [
+      "市场状态识别（指数均线、涨跌家数、波动）——阶段 2 已有短线四态，阶段 3 扩展为风控/仓位判断输入",
+      "仓位管理：单票上限、总仓位上限；投资仓位与投机仓位分开（用户原文：价值投资与投机分开管理）",
+      "黑天鹅全局止损：极端行情下强制降仓或清仓，用 2015、2016、2018、2022 年行情回测验证",
+      "微淼/永久投资组合：股票、债券、货币基金、黄金四分仓及再平衡规则（用户提到 1/4 债券基金货币基金黄金的永久组合）",
+      "用户原文提醒：炒股是 T+1 短线和周/月中线的高频投机操作，投资是年为单位看公司财务的价值投资；整体目标是避开机构&游资围剿、守住本金、实现财务自由；资金安全第一（避免负债/全押股市）"
+    ],
+    "design_notes_to_carry": [
+      "阶段 2 已实现：空仓不强制卖、无风控；阶段 3 要把『强制降仓/清仓』作为独立风控层，不能和交易方法的 owner_spec 混在一起",
+      "场景阈值在 config/scenario_rules.json，每账本独立 stage_map 在 book.json",
+      "广度表口径与限制（历史止 2025-03-31，在线需回填/增量）会影响极端行情回测，需设计回测数据方案",
+      "既有 portfolio.py 有多标的权重再平衡，可作为四分仓永久组合回测的复用候选（目前未并入 CLI）"
+    ],
+    "first_step": "先与用户 brainstorm：目标、非目标、反目标、方案比较（如自写风控层 vs 配置化规则引擎），写 design 文档到 docs/superpowers/specs/，builder-check 后请用户『设计批准』，再 writing-plans"
+  },
+  "workflow_rules": {
+    "superpowers_flow": [
+      "1. brainstorming：读现状→大白话确认需求→方案比较→写设计文档 docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md（含意图/目标/非目标/反目标/约束/方案比较/架构/默认决定/验收标准/待用户确认项）→ builder-check 子代理→用户『设计批准』",
+      "2. writing-plans：写 docs/superpowers/plans/YYYY-MM-DD-<topic>.md（8 个左右任务，每任务 Files/Interfaces/失败测试优先步骤）+ ledger（含 Rulings/preflight/进度/deferred minors）",
+      "3. 执行：此前用户均选『子代理模式』——每任务全新 general-purpose 实现者（读 brief 文件、写 report 文件）、独立审查（spec compliance + code quality）、Critical/Important 进 fix-loop（≤5 轮，1-3 轮 resume 原实现者、4-5 轮换更强模型）、minor 记 ledger；全部完成后做最终全分支审查（With fixes 则单次修复波）+ scoped re-review + 控制器独立跑全量测试验证",
+      "4. 收尾：non-git 环境给用户选项（保留现状/初始化 git 等），此前用户均选『保留现状』",
+      "5. 过程文档：briefs/reports 放 docs/superpowers/plans/phaseN-briefs/；台账追加每个任务的完成/修复/裁定"
+    ],
+    "report_language": "全部中文；设计/计划/台账/报告 UTF-8"
+  },
+  "known_limitations_and_deferred_minors": [
+    "尾盘绝技分时规则（14:50 最后 5-10 分钟确认买入、盘中打底仓、保本出局、精确止盈三模型、埋伏扩展）仍未评估，列在 stages/尾盘绝技.signal.json 的 unevaluated_rules，每日 run 事件会带上",
+    "真实交易系统与数据：baostock 停牌日价格完整性、akshare 东财断连、Tushare MCP 不能 Python 直连、breadth 历史止 2025-03-31",
+    "phase2 deferred minors（不阻塞，最终审查已 triage 多数保持 deferred）：events.jsonl 尾部半行损坏时追加会拼接；os.write 写锁失败时 .lock 残留；status 只读不加锁；runbook status 示例块未含『未处理错误事件：无』行；paper.py 版本记录只列到 Task 4；tests/test_paper_replay.py 硬编码 120 天/ext_start 与 board='main'；对账测试只覆盖 take_profit 驱动卖出；scenario.py 整数日期/负计数未拒；promotion.py object dtype 整数日期仍当纳秒；paper._parse_date_str 宽松日期；paper.py 约 3600 行建议未来拆分",
+    "阶段 1 遗留：data/cache 缓存写非原子；akshare 指数兜底不可用；baostock login/logout 打印到 stdout；portfolio 未并入 CLI"
+  ],
+  "acceptance_before_next_phase": [
+    "进入阶段 3 设计前不需要动阶段 2 代码；若新 Agent 想先补真实冒烟，必须先完成 REMINDER-BREADTH-BACKFILL 且不得把未验证的 Tushare limit_status 语义当事实",
+    "任何改动后必须 `python -m pytest -q -W error tests` 全绿（当前 902 passed），且不改受保护 6 模块与既有 556 断言",
+    "任何新功能先写设计并获用户批准，再写计划与实现"
+  ]
+}
